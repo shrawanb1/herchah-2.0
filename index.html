@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1c3a27">
+  <title>Herchah — Eldercare Monitoring in Bharatpur for Nepali Diaspora Families</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/herchah.css">
+  <script type="module" src="js/herchah.js"></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="container nav-bar" aria-label="Primary navigation">
+      <a class="brand-link" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s-7-4.5-7-10a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.5-11 10-11 10z"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="nav.brand">Herchah</span>
+          <span class="brand-sub" data-i18n="nav.brandSub">Bharatpur, Nepal</span>
+        </span>
+      </a>
+
+      <ul class="nav-links-desktop">
+        <li><a href="index.html" aria-current="page" data-i18n="nav.overview">Family Overview</a></li>
+        <li><a href="#how-it-works" data-i18n="nav.howItWorks">How It Works</a></li>
+        <li><a href="#plans" data-i18n="nav.plans">Plans &amp; Wards</a></li>
+        <li><a href="apply.html" data-i18n="nav.apply">Care Visitor Jobs</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" data-i18n-aria-label="nav.langToggleLabel" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true" data-i18n="nav.langEn">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="ne" aria-pressed="false" data-i18n="nav.langNe">नेपाली</button>
+        </div>
+
+        <button type="button" class="menu-btn" popovertarget="mobile-nav-drawer" aria-controls="mobile-nav-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <span data-i18n="nav.menuOpen">Menu</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <aside id="mobile-nav-drawer" popover="auto" aria-label="Mobile menu">
+    <div class="drawer-head">
+      <span class="brand-name" data-i18n="nav.brand">Herchah</span>
+      <button type="button" class="drawer-close" popovertarget="mobile-nav-drawer" popovertargetaction="hide" data-i18n-aria-label="nav.menuClose" aria-label="Close menu">&times;</button>
+    </div>
+    <ul class="drawer-list">
+      <li><a href="index.html" aria-current="page" data-i18n="nav.overview">Family Overview</a></li>
+      <li><a href="#how-it-works" data-i18n="nav.howItWorks">How It Works</a></li>
+      <li><a href="#plans" data-i18n="nav.plans">Plans &amp; Wards</a></li>
+      <li><a href="apply.html" data-i18n="nav.apply">Care Visitor Jobs</a></li>
+    </ul>
+  </aside>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="section section-golden hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy" data-reveal>
+          <span class="eyebrow" data-i18n="hero.eyebrow">Serving Bharatpur Core Wards 1–12</span>
+          <h1 data-i18n="hero.title">Care that crosses the distance.</h1>
+          <p class="lead" data-i18n="hero.subtitle">Trusted local nurses visit your parents in Bharatpur in person—checking vitals, daily medicines, and sending calm updates straight to your phone abroad.</p>
+
+          <div class="hero-cta-row">
+            <a class="btn btn-marigold" href="#plans" data-i18n="hero.ctaPrimary">See Family Plans</a>
+            <a class="btn btn-outline-terai" href="apply.html" data-i18n="hero.ctaSecondary">Health Worker? Apply Part-Time</a>
+          </div>
+
+          <p class="trust-strip" data-i18n="hero.trustNote">Licensed NNC &amp; NHPC Care Visitors · Monitoring &amp; escalation only (zero AI scores, zero diagnoses) · Parent privacy consent first</p>
+        </div>
+
+        <aside class="bridge-card" data-reveal aria-label="Live timezone distance bridge">
+          <div class="bridge-top">
+            <span class="bridge-pill" data-i18n="hero.bridgeTag">Real-Time Distance Bridge</span>
+            <select id="corridor-select" class="corridor-select" aria-label="Diaspora city">
+              <option value="melbourne" data-i18n="hero.corridorOptions.melbourne">Melbourne, AU</option>
+              <option value="sydney" data-i18n="hero.corridorOptions.sydney">Sydney, AU</option>
+              <option value="london" data-i18n="hero.corridorOptions.london">London, UK</option>
+              <option value="dallas" data-i18n="hero.corridorOptions.dallas">Dallas, US</option>
+              <option value="doha" data-i18n="hero.corridorOptions.doha">Doha, QA</option>
+              <option value="dubai" data-i18n="hero.corridorOptions.dubai">Dubai, UAE</option>
+            </select>
+          </div>
+
+          <div class="clock-grid">
+            <div class="clock-box">
+              <span class="clock-label" data-i18n="hero.bridgeFromLabel">Your home</span>
+              <span id="clock-diaspora" class="clock-time">--:--</span>
+            </div>
+            <div class="clock-arc" aria-hidden="true">
+              <svg width="40" height="24" viewBox="0 0 40 24" fill="none">
+                <path d="M2 18 C 12 2, 28 2, 38 18" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/>
+                <circle cx="38" cy="18" r="2.5" fill="currentColor"/>
+              </svg>
+            </div>
+            <div class="clock-box">
+              <span class="clock-label" data-i18n="hero.bridgeToLabel">Bharatpur, Chitwan (NPT)</span>
+              <span id="clock-nepal" class="clock-time">--:--</span>
+            </div>
+          </div>
+
+          <div class="bridge-summary-mini">
+            <span class="mini-badge" data-i18n="sample.cardBadgeNormal">All Routine Checks Steady</span>
+            <strong data-i18n="sample.cardHeader">Aama’s Update · Today, 10:30 AM NPT</strong>
+            <span style="font-family: var(--font-mono); font-size: 0.9rem;" data-i18n="sample.bpValue">128 / 80 mmHg</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Why Section (Terai Dark) -->
+    <section class="section section-terai">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow" data-i18n="why.eyebrow">Why Families Choose Herchah</span>
+          <h2 data-i18n="why.title">Money crosses borders in seconds. Care shouldn’t be left behind.</h2>
+          <p class="lead" data-i18n="why.lead">Remittances keep the household running, and video calls let you see their smile. Yet a short call cannot tell if Aama actually took her morning BP tablet, or if Ba felt dizzy standing up today.</p>
+        </div>
+
+        <div class="cards-grid-3">
+          <article class="card-petal card-dark-panel" data-reveal>
+            <h3 data-i18n="why.card1Title">No guessing over patchy video calls</h3>
+            <p data-i18n="why.card1Body">Parents often hide mild dizziness or skipped tablets so you will not worry abroad. A gentle, unhurried doorstep visit sees what phone calls miss.</p>
+          </article>
+          <article class="card-petal card-dark-panel" data-reveal>
+            <h3 data-i18n="why.card2Title">Real Nepali health workers, not gig strangers</h3>
+            <p data-i18n="why.card2Body">Every Care Visitor holds an active Nepal Nursing Council (NNC) or Nepal Health Professional Council (NHPC) registration in Chitwan.</p>
+          </article>
+          <article class="card-petal card-dark-panel" data-reveal>
+            <h3 data-i18n="why.card3Title">Calm updates, fast escalation when needed</h3>
+            <p data-i18n="why.card3Body">Routine visits bring a reassuring WhatsApp or Email summary. If a reading crosses a clear safety threshold, our Bharatpur clinical lead steps in promptly.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Steps Section (Golden) -->
+    <section id="how-it-works" class="section section-golden">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow" data-i18n="steps.eyebrow">Simple Weekly Rhythm</span>
+          <h2 data-i18n="steps.title">How Herchah works</h2>
+          <p class="lead" data-i18n="steps.subtitle">Three steady steps built around your parents’ comfort in Bharatpur and your peace of mind overseas.</p>
+        </div>
+
+        <div class="cards-grid-3">
+          <article class="card-petal card-light" data-reveal>
+            <span class="step-num" data-i18n="steps.step1Num">01</span>
+            <h3 data-i18n="steps.step1Title">The Visit</h3>
+            <p data-i18n="steps.step1Body">A verified NNC or NHPC licensed nurse or health worker visits your parents’ home in Bharatpur Wards 1–12 on scheduled mornings.</p>
+          </article>
+          <article class="card-petal card-light" data-reveal>
+            <span class="step-num" data-i18n="steps.step2Num">02</span>
+            <h3 data-i18n="steps.step2Title">The Check-Up</h3>
+            <p data-i18n="steps.step2Body">They gently check blood pressure, pulse, and temperature (°F to °C), review daily medicines, note mood and appetite, and capture a visit photo.</p>
+          </article>
+          <article class="card-petal card-light" data-reveal>
+            <span class="step-num" data-i18n="steps.step3Num">03</span>
+            <h3 data-i18n="steps.step3Title">Your Update</h3>
+            <p data-i18n="steps.step3Body">You receive a calm WhatsApp or Email summary right away. If BP &gt; 160/100 or a tablet is missed, our senior nurse lead follows up immediately.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sample Update & Clinical Boundary Section (Terai Dark) -->
+    <section class="section section-terai">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow" data-i18n="sample.eyebrow">What You Receive After Each Visit</span>
+          <h2 data-i18n="sample.title">Clear facts, warm context, zero guesswork.</h2>
+          <p class="lead" data-i18n="sample.subtitle">Every visit generates a straightforward summary—plus immediate senior nurse escalation if any clinician-approved threshold is crossed.</p>
+        </div>
+
+        <div class="mode-switch-bar" data-reveal>
+          <span style="font-size: 0.9rem; font-weight: 600;" data-i18n="sample.toggleLabel">Preview mode:</span>
+          <button type="button" class="mode-btn" data-sample-mode="normal" aria-pressed="true" data-i18n="sample.modeNormalBtn">Steady Visit</button>
+          <button type="button" class="mode-btn" data-sample-mode="alert" aria-pressed="false" data-i18n="sample.modeAlertBtn">Escalation Example</button>
+        </div>
+
+        <div class="sample-layout">
+          <article id="sample-visit-card" class="visit-card" data-mode="normal" data-reveal>
+            <div class="visit-card-head">
+              <strong data-i18n="sample.cardHeader">Aama’s Update · Today, 10:30 AM NPT</strong>
+              <span id="sample-status-badge" class="visit-status-pill" data-i18n="sample.cardBadgeNormal">All Routine Checks Steady</span>
+            </div>
+
+            <div id="sample-flag-banner" class="flag-callout-banner" hidden></div>
+
+            <div class="vitals-grid">
+              <div id="tile-bp" class="vital-tile">
+                <span class="vital-label" data-i18n="sample.bpLabel">Blood Pressure</span>
+                <span id="val-bp" class="vital-val" data-i18n="sample.bpValue">128 / 80 mmHg</span>
+              </div>
+              <div class="vital-tile">
+                <span class="vital-label" data-i18n="sample.pulseLabel">Pulse</span>
+                <span class="vital-val" data-i18n="sample.pulseValue">74 bpm</span>
+              </div>
+              <div class="vital-tile">
+                <span class="vital-label" data-i18n="sample.tempLabel">Temperature</span>
+                <span class="vital-val" data-i18n="sample.tempValue">36.8 °C (98.2 °F)</span>
+              </div>
+              <div id="tile-meds" class="vital-tile">
+                <span class="vital-label" data-i18n="sample.medsLabel">Daily Medicines</span>
+                <span id="val-meds" class="vital-val" data-i18n="sample.medsValue">Taken as scheduled</span>
+              </div>
+            </div>
+
+            <div class="nurse-note-box">
+              <span class="vital-label" data-i18n="sample.nurseQuoteLabel">Care Visitor Note · Sita Adhikari (NNC Verified)</span>
+              <p id="sample-nurse-quote" data-i18n="sample.nurseQuote">“Aama had dal-bhat on time, drank water well, and walked comfortably in the courtyard. Morning BP tablet verified in her pillbox.”</p>
+            </div>
+          </article>
+
+          <aside class="alert-panel" data-reveal>
+            <span class="alert-badge-light" data-i18n="sample.alertBadge">Senior Nurse Escalation Active</span>
+            <h3 data-i18n="sample.alertTitle">When a reading needs attention</h3>
+            <p data-i18n="sample.alertBody">If Systolic BP is &gt; 160 or &lt; 90 mmHg, Diastolic &gt; 100 or &lt; 60, Pulse &gt; 100 or &lt; 50 bpm, Temp &gt; 38.0 °C or &lt; 35.5 °C, or medicines are marked “No”, Herchah alerts our Bharatpur RN supervisor and notifies you directly.</p>
+            <p class="boundary-note" data-i18n="sample.boundaryNote">Clinical Boundary: Strictly deterministic monitoring &amp; escalation (pending final RN advisor sign-off). No AI risk scores, no diagnoses, and no prescriptions.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plans, Ward Checker & Privacy Section (Golden) -->
+    <section id="plans" class="section section-golden">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow" data-i18n="plans.eyebrow">Pilot Plans &amp; Bharatpur Geofence</span>
+          <h2 data-i18n="plans.title">Simple monthly plans for every corridor</h2>
+          <p class="lead" data-i18n="plans.subtitle">Launching with 5–20 pilot families across Bharatpur Core Wards 1–12 so Care Visitors stay nearby and unhurried.</p>
+        </div>
+
+        <div class="ward-checker" data-reveal>
+          <div class="ward-checker-row">
+            <div>
+              <h3 data-i18n="plans.wardBoxTitle">Check Your Parents’ Bharatpur Ward</h3>
+              <p style="margin-top: 0.35rem; color: var(--color-terai-muted);" data-i18n="plans.wardBoxDesc">Our pilot serves Core Wards 1 through 12 in Bharatpur, Chitwan to guarantee reliable doorstep visits.</p>
+            </div>
+            <div class="field">
+              <label for="ward-checker-select" data-i18n="plans.wardLabel">Select Bharatpur Ward</label>
+              <select id="ward-checker-select" class="select">
+                <option value="" data-i18n="plans.wardPlaceholder">Choose Ward (1–29)...</option>
+                <option value="1">Ward 1</option><option value="2">Ward 2</option><option value="3">Ward 3</option>
+                <option value="4">Ward 4</option><option value="5">Ward 5</option><option value="6">Ward 6</option>
+                <option value="7">Ward 7</option><option value="8">Ward 8</option><option value="9">Ward 9</option>
+                <option value="10">Ward 10</option><option value="11">Ward 11</option><option value="12">Ward 12</option>
+                <option value="13">Ward 13</option><option value="14">Ward 14</option><option value="15">Ward 15</option>
+                <option value="20">Ward 20</option><option value="25">Ward 25</option><option value="29">Ward 29</option>
+              </select>
+            </div>
+          </div>
+          <div id="ward-checker-result" class="ward-result" aria-live="polite" hidden></div>
+        </div>
+
+        <div class="cards-grid-2">
+          <article class="card-petal card-light plan-card plan-card-featured" data-reveal>
+            <div style="display: grid; gap: 0.85rem;">
+              <span class="eyebrow" data-i18n="plans.coreBadge">Australia · UK · US Diaspora</span>
+              <h3 data-i18n="plans.coreName">Core Diaspora Tier</h3>
+              <div class="plan-price-row">
+                <span class="plan-price" data-i18n="plans.corePrice">$69–$89</span>
+                <span style="color: var(--color-terai-muted); font-weight: 600;" data-i18n="plans.corePer">/ month</span>
+              </div>
+              <p data-i18n="plans.coreDesc">2–3 in-person nurse or health worker check-ins every week, bilingual WhatsApp/Email summaries, vitals history, and prompt RN escalation.</p>
+              <ul class="plan-list">
+                <li data-i18n="plans.coreItem1">2–3 doorstep visits per week in Wards 1–12</li>
+                <li data-i18n="plans.coreItem2">Full vitals, temperature (°F/°C) &amp; medicine log</li>
+                <li data-i18n="plans.coreItem3">WhatsApp &amp; Email updates + escalation calls</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-marigold" data-open-inquiry="core" data-i18n="plans.coreBtn">Request Core Pilot Slot</button>
+          </article>
+
+          <article class="card-petal card-light plan-card" data-reveal>
+            <div style="display: grid; gap: 0.85rem;">
+              <span class="eyebrow" data-i18n="plans.gulfBadge">Qatar · UAE · Saudi · Malaysia</span>
+              <h3 data-i18n="plans.gulfName">Gulf Weekly Tier</h3>
+              <div class="plan-price-row">
+                <span class="plan-price" data-i18n="plans.gulfPrice">$35</span>
+                <span style="color: var(--color-terai-muted); font-weight: 600;" data-i18n="plans.gulfPer">/ month</span>
+              </div>
+              <p data-i18n="plans.gulfDesc">Affordable, reliable weekly care built for Gulf workers—combining 1 in-person nurse check-in with 1 structured weekly phone check-in.</p>
+              <ul class="plan-list">
+                <li data-i18n="plans.gulfItem1">1 in-person nurse check-in every week</li>
+                <li data-i18n="plans.gulfItem2">1 structured weekly phone wellness call</li>
+                <li data-i18n="plans.gulfItem3">Same deterministic escalation &amp; family updates</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-terai" data-open-inquiry="gulf" data-i18n="plans.gulfBtn">Request Gulf Pilot Slot</button>
+          </article>
+        </div>
+
+        <div class="info-strip">
+          <div class="card-petal card-light" data-reveal>
+            <h3 data-i18n="plans.addonsTitle">Optional Local Add-Ons &amp; Payment Rails</h3>
+            <ul class="plan-list">
+              <li data-i18n="plans.addonLab">Diagnostic Home-Draw Partner: Sample collection at home via local labs (e.g., National Path Lab Bharatpur).</li>
+              <li data-i18n="plans.addonPharma">Pharmacy Refill Coordination: Scheduled prescription pickup &amp; pillbox restocking.</li>
+              <li data-i18n="plans.addonPay">Pilot Payment Rails: Stripe &amp; Wise for diaspora cards/transfers, plus Khalti in Nepal.</li>
+            </ul>
+          </div>
+
+          <div class="privacy-banner" data-reveal>
+            <h3 data-i18n="plans.privacyTitle">Protected by Nepali Law &amp; Parent Consent First</h3>
+            <p data-i18n="plans.privacyBody">Under Nepal’s Individual Privacy Act, 2075, baseline health history is unlocked ONLY after your parent gives signed or thumbprinted informed consent in Nepali. Herchah operates with Bharatpur Municipal Clinic registration/affiliation review, DoCSCP E-Commerce Act 2081 readiness, full-time Labor Act 2074 / SSF standards, and VAT Schedule 1 review.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div style="display: grid; gap: 0.75rem;">
+          <span class="brand-name" style="color: var(--color-golden);" data-i18n="nav.brand">Herchah</span>
+          <p style="color: rgba(242, 227, 198, 0.82);" data-i18n="footer.brandDesc">Trusted doorstep eldercare monitoring in Bharatpur Core Wards 1–12 for Nepali families living across Australia, the UK, the US, and the Gulf.</p>
+        </div>
+
+        <div>
+          <strong data-i18n="footer.linksTitle">Explore</strong>
+          <ul class="footer-list">
+            <li><a href="index.html" data-i18n="nav.overview">Family Overview</a></li>
+            <li><a href="#how-it-works" data-i18n="nav.howItWorks">How It Works</a></li>
+            <li><a href="#plans" data-i18n="nav.plans">Plans &amp; Wards</a></li>
+            <li><a href="apply.html" data-i18n="nav.apply">Care Visitor Jobs</a></li>
+          </ul>
+        </div>
+
+        <div style="display: grid; gap: 0.75rem; align-content: start;">
+          <strong data-i18n="footer.workerTitle">For Nepali Nurses &amp; Health Workers</strong>
+          <p style="color: rgba(242, 227, 198, 0.82); font-size: 0.92rem;" data-i18n="footer.workerText">Licensed by NNC or NHPC in Chitwan? Join our local part-time Care Visitor team with flexible morning hours.</p>
+          <a class="btn btn-marigold" style="width: fit-content;" href="apply.html" data-i18n="footer.workerCta">Apply as a Care Visitor →</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <strong data-i18n="footer.complianceTitle">Compliance &amp; Trust Standards</strong>
+        <p data-i18n="footer.complianceText">Individual Privacy Act 2075 consent gating · Public Health Service Act 2075 municipal clinic alignment · DoCSCP E-Commerce Act 2081 · Labor Act 2074 / SSF · VAT Schedule 1 review.</p>
+        <p data-i18n="footer.copyright">© 2026 Herchah Bharatpur Pilot. Deterministic monitoring &amp; escalation only.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Pilot Inquiry Native Dialog -->
+  <dialog id="inquiry-dialog" class="inquiry-dialog" aria-labelledby="inquiry-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <div>
+          <h3 id="inquiry-dialog-title" data-i18n="inquiryModal.title">Request a Pilot Family Slot</h3>
+          <p style="font-size: 0.9rem; color: var(--color-terai-muted); margin-top: 0.25rem;" data-i18n="inquiryModal.subtitle">Tell us where you live and which Bharatpur ward your parents call home. No payment required today.</p>
+        </div>
+        <button type="button" class="drawer-close" data-close-inquiry data-i18n-aria-label="inquiryModal.close" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="inquiry-form" style="display: grid; gap: 1rem;">
+        <div class="field">
+          <label for="inq-name" data-i18n="inquiryModal.nameLabel">Your Full Name</label>
+          <input id="inq-name" class="input" type="text" required data-i18n-placeholder="inquiryModal.namePlaceholder" placeholder="e.g., Suman Adhikari">
+        </div>
+        <div class="field">
+          <label for="inq-contact" data-i18n="inquiryModal.contactLabel">WhatsApp Number or Email</label>
+          <input id="inq-contact" class="input" type="text" required data-i18n-placeholder="inquiryModal.contactPlaceholder" placeholder="e.g., +61 4XX XXX XXX or email">
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="inq-ward" data-i18n="inquiryModal.wardLabel">Parents’ Bharatpur Ward</label>
+            <select id="inq-ward" class="select" required>
+              <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+              <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+              <option value="7">7</option><option value="8">8</option><option value="9">9</option>
+              <option value="10">10</option><option value="11">11</option><option value="12">12</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inq-tier" data-i18n="inquiryModal.tierLabel">Preferred Plan</label>
+            <select id="inq-tier" class="select" required>
+              <option value="core" data-i18n="inquiryModal.tierCore">Core Diaspora ($69–$89/mo)</option>
+              <option value="gulf" data-i18n="inquiryModal.tierGulf">Gulf Weekly ($35/mo)</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-marigold" data-i18n="inquiryModal.submitBtn">Send Pilot Request</button>
+      </form>
+
+      <div id="inquiry-success" class="success-panel" hidden>
+        <h3 data-i18n="inquiryModal.successTitle">Pilot Request Noted</h3>
+        <p id="inquiry-success-body"></p>
+        <button type="button" class="btn btn-terai" data-close-inquiry data-i18n="inquiryModal.doneBtn">Done</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
