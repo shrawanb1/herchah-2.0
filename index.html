@@ -73,8 +73,11 @@
           <h1 data-i18n="hero.title">Care that crosses the distance.</h1>
           <p class="lead" data-i18n="hero.subtitle">Trusted local nurses visit your parents in Bharatpur in person—checking vitals, daily medicines, and sending calm updates straight to your phone abroad.</p>
 
-          <div class="hero-cta-row">
-            <a class="btn btn-marigold" href="#plans" data-i18n="hero.ctaPrimary">See Family Plans</a>
+          <div class="hero-cta-group">
+            <div class="hero-cta-stack">
+              <a class="btn btn-marigold" href="#plans" data-i18n="hero.ctaPrimary">See Family Plans</a>
+              <button type="button" class="btn btn-terai" data-open-inquiry="general" data-i18n="hero.ctaContact">Contact Us</button>
+            </div>
             <a class="btn btn-outline-terai" href="apply.html" data-i18n="hero.ctaSecondary">Health Worker? Apply Part-Time</a>
           </div>
 
@@ -303,6 +306,14 @@
           </article>
         </div>
 
+        <div class="plans-contact-bar" data-reveal>
+          <div class="plans-contact-copy">
+            <h3 data-i18n="plans.contactCardTitle">Questions about our plans or parents’ needs?</h3>
+            <p style="color: var(--color-terai-muted);" data-i18n="plans.contactCardDesc">Speak directly with our Bharatpur care coordinator. Share your phone number (email is optional) and we will explain check-in schedules and consent in plain words.</p>
+          </div>
+          <button type="button" class="btn btn-marigold" data-open-inquiry="general" data-i18n="plans.contactCardBtn">Contact Us</button>
+        </div>
+
         <div class="info-strip">
           <div class="card-petal card-light" data-reveal>
             <h3 data-i18n="plans.addonsTitle">Optional Local Add-Ons &amp; Payment Rails</h3>
@@ -367,14 +378,24 @@
         <button type="button" class="drawer-close" data-close-inquiry data-i18n-aria-label="inquiryModal.close" aria-label="Close">&times;</button>
       </div>
 
-      <form id="inquiry-form" style="display: grid; gap: 1rem;">
+      <form id="inquiry-form" novalidate style="display: grid; gap: 0.95rem;">
         <div class="field">
           <label for="inq-name" data-i18n="inquiryModal.nameLabel">Your Full Name</label>
-          <input id="inq-name" class="input" type="text" required data-i18n-placeholder="inquiryModal.namePlaceholder" placeholder="e.g., Suman Adhikari">
+          <input id="inq-name" class="input" type="text" autocomplete="name" required
+            data-i18n-placeholder="inquiryModal.namePlaceholder" placeholder="e.g., Suman Adhikari" aria-describedby="err-inq-name">
+          <span id="err-inq-name" class="field-error" aria-live="polite"></span>
         </div>
         <div class="field">
-          <label for="inq-contact" data-i18n="inquiryModal.contactLabel">WhatsApp Number or Email</label>
-          <input id="inq-contact" class="input" type="text" required data-i18n-placeholder="inquiryModal.contactPlaceholder" placeholder="e.g., +61 4XX XXX XXX or email">
+          <label for="inq-phone" data-i18n="inquiryModal.phoneLabel">Contact / WhatsApp Number (Required)</label>
+          <input id="inq-phone" class="input" type="tel" inputmode="tel" autocomplete="tel" required
+            data-i18n-placeholder="inquiryModal.phonePlaceholder" placeholder="e.g., +61 4XX XXX XXX or 98XXXXXXXX" aria-describedby="err-inq-phone">
+          <span id="err-inq-phone" class="field-error" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="inq-email" data-i18n="inquiryModal.emailLabel">Email Address (Optional)</label>
+          <input id="inq-email" class="input" type="email" inputmode="email" autocomplete="email"
+            data-i18n-placeholder="inquiryModal.emailPlaceholder" placeholder="e.g., name@example.com (optional)" aria-describedby="err-inq-email">
+          <span id="err-inq-email" class="field-error" aria-live="polite"></span>
         </div>
         <div class="form-grid-2">
           <div class="field">
@@ -384,17 +405,19 @@
               <option value="4">4</option><option value="5">5</option><option value="6">6</option>
               <option value="7">7</option><option value="8">8</option><option value="9">9</option>
               <option value="10">10</option><option value="11">11</option><option value="12">12</option>
+              <option value="13-29" data-i18n="plans.wardOutsideOption">Other Ward (13–29 Waitlist)</option>
             </select>
           </div>
           <div class="field">
             <label for="inq-tier" data-i18n="inquiryModal.tierLabel">Preferred Plan</label>
             <select id="inq-tier" class="select" required>
+              <option value="general" data-i18n="inquiryModal.tierGeneral">General Question / Help Choosing</option>
               <option value="core" data-i18n="inquiryModal.tierCore">Core Diaspora ($69–$89/mo)</option>
               <option value="gulf" data-i18n="inquiryModal.tierGulf">Gulf Weekly ($35/mo)</option>
             </select>
           </div>
         </div>
-        <button type="submit" class="btn btn-marigold" data-i18n="inquiryModal.submitBtn">Send Pilot Request</button>
+        <button type="submit" class="btn btn-marigold" data-i18n="inquiryModal.submitBtn">Send Contact Request</button>
       </form>
 
       <div id="inquiry-success" class="success-panel" hidden>

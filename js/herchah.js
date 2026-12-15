@@ -255,14 +255,49 @@ function initInquiryDialog() {
   const successBox = document.getElementById("inquiry-success");
   if (!dialog || !form || !successBox) return;
 
+  const nameEl = document.getElementById("inq-name");
+  const phoneEl = document.getElementById("inq-phone");
+  const emailEl = document.getElementById("inq-email");
+  const wardEl = document.getElementById("inq-ward");
+  const tierSelect = document.getElementById("inq-tier");
+
+  const clearErrors = () => {
+    setFieldError(nameEl, "err-inq-name", "");
+    setFieldError(phoneEl, "err-inq-phone", "");
+    setFieldError(emailEl, "err-inq-email", "");
+  };
+
+  const validateInquiryField = (key) => {
+    const dict = dictCache[currentLang]?.inquiryModal || {};
+    if (key === "name") {
+      const ok = nameEl.value.trim().length >= 2;
+      setFieldError(nameEl, "err-inq-name", ok ? "" : (dict.errRequired || "Required."));
+      return ok;
+    }
+    if (key === "phone") {
+      const raw = phoneEl.value.trim();
+      const digits = raw.replace(/\D/g, "");
+      const ok = digits.length >= 7 && digits.length <= 16;
+      setFieldError(phoneEl, "err-inq-phone", ok ? "" : (raw ? (dict.errPhone || "Enter a valid phone number.") : (dict.errRequired || "Required.")));
+      return ok;
+    }
+    if (key === "email") {
+      const val = emailEl.value.trim();
+      const ok = !val || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+      setFieldError(emailEl, "err-inq-email", ok ? "" : (dict.errEmail || "Invalid email address."));
+      return ok;
+    }
+    return true;
+  };
+
   const closeDialog = () => dialog.close();
 
   document.querySelectorAll("[data-open-inquiry]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const tierSelect = document.getElementById("inq-tier");
       if (tierSelect && btn.dataset.openInquiry) {
         tierSelect.value = btn.dataset.openInquiry;
       }
+      clearErrors();
       form.hidden = false;
       successBox.hidden = true;
       if (typeof dialog.showModal === "function") dialog.showModal();
@@ -277,23 +312,35 @@ function initInquiryDialog() {
     if (e.target === dialog) closeDialog();
   });
 
+  [
+    [nameEl, "name", "err-inq-name"],
+    [phoneEl, "phone", "err-inq-phone"],
+    [emailEl, "email", "err-inq-email"]
+  ].forEach(([el, key, errId]) => {
+    if (!el) return;
+    el.addEventListener("blur", () => validateInquiryField(key));
+    el.addEventListener("input", () => setFieldError(el, errId, ""));
+  });
+
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    const dict = dictCache[currentLang];
-    const nameEl = document.getElementById("inq-name");
-    const contactEl = document.getElementById("inq-contact");
-    const wardEl = document.getElementById("inq-ward");
+    const okName = validateInquiryField("name");
+    const okPhone = validateInquiryField("phone");
+    const okEmail = validateInquiryField("email");
 
-    if (!form.checkValidity()) {
-      form.reportValidity();
+    if (!okName || !okPhone || !okEmail) {
+      if (!okName) nameEl.focus();
+      else if (!okPhone) phoneEl.focus();
+      else emailEl.focus();
       return;
     }
 
+    const dict = dictCache[currentLang];
     const msgEl = document.getElementById("inquiry-success-body");
     if (msgEl && dict?.inquiryModal) {
       msgEl.textContent = interpolate(dict.inquiryModal.successBody, {
         name: nameEl.value.trim(),
-        contact: contactEl.value.trim(),
+        phone: phoneEl.value.trim(),
         ward: wardEl.value
       });
     }

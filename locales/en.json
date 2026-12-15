@@ -33,7 +33,8 @@
     "subtitle": "Trusted local nurses visit your parents in Bharatpur in person—checking vitals, daily medicines, and sending calm updates straight to your phone abroad.",
     "ctaPrimary": "See Family Plans",
     "ctaSecondary": "Health Worker? Apply Part-Time",
-    "trustNote": "Licensed NNC & NHPC Care Visitors · Monitoring & escalation only (zero AI scores, zero diagnoses) · Parent privacy consent first"
+    "trustNote": "Licensed NNC & NHPC Care Visitors · Monitoring & escalation only (zero AI scores, zero diagnoses) · Parent privacy consent first",
+    "ctaContact": "Contact Us"
   },
   "why": {
     "eyebrow": "Why Families Choose Herchah",
@@ -122,11 +123,15 @@
     "addonPharma": "Pharmacy Refill Coordination: Scheduled prescription pickup & pillbox restocking.",
     "addonPay": "Pilot Payment Rails: Stripe & Wise for diaspora cards/transfers, plus Khalti in Nepal.",
     "privacyTitle": "Protected by Nepali Law & Parent Consent First",
-    "privacyBody": "Under Nepal’s Individual Privacy Act, 2075, baseline health history is unlocked ONLY after your parent gives signed or thumbprinted informed consent in Nepali. Herchah operates with Bharatpur Municipal Clinic registration/affiliation review, DoCSCP E-Commerce Act 2081 readiness, full-time Labor Act 2074 / SSF standards, and VAT Schedule 1 review."
+    "privacyBody": "Under Nepal’s Individual Privacy Act, 2075, baseline health history is unlocked ONLY after your parent gives signed or thumbprinted informed consent in Nepali. Herchah operates with Bharatpur Municipal Clinic registration/affiliation review, DoCSCP E-Commerce Act 2081 readiness, full-time Labor Act 2074 / SSF standards, and VAT Schedule 1 review.",
+    "contactCardTitle": "Questions about our plans or parents’ needs?",
+    "contactCardDesc": "Speak directly with our Bharatpur care coordinator. Share your phone number (email is optional) and we will explain check-in schedules and consent in plain words.",
+    "contactCardBtn": "Contact Us",
+    "wardOutsideOption": "Other Ward (13–29 Waitlist)"
   },
   "inquiryModal": {
-    "title": "Request a Pilot Family Slot",
-    "subtitle": "Tell us where you live and which Bharatpur ward your parents call home. No payment required today.",
+    "title": "Contact Us & Request a Callback",
+    "subtitle": "Share your contact number so our Bharatpur team can reach you directly. Email is optional.",
     "close": "Close",
     "nameLabel": "Your Full Name",
     "namePlaceholder": "e.g., Suman Adhikari",
@@ -137,10 +142,18 @@
     "tierLabel": "Preferred Plan",
     "tierCore": "Core Diaspora ($69–$89/mo)",
     "tierGulf": "Gulf Weekly ($35/mo)",
-    "submitBtn": "Send Pilot Request",
-    "successTitle": "Pilot Request Noted",
-    "successBody": "Thank you, {name}. Our Bharatpur coordinator will reach out on {contact} within 24–48 hours to confirm Ward {ward} availability and explain your parents’ Nepali consent process.",
-    "doneBtn": "Done"
+    "submitBtn": "Send Contact Request",
+    "successTitle": "Contact Request Received",
+    "successBody": "Thank you, {name}. Our Bharatpur coordinator will contact you on {phone} within 24–48 hours to answer your questions and confirm Ward {ward} details.",
+    "doneBtn": "Done",
+    "phoneLabel": "Contact / WhatsApp Number (Required)",
+    "phonePlaceholder": "e.g., +61 4XX XXX XXX or 98XXXXXXXX",
+    "emailLabel": "Email Address (Optional)",
+    "emailPlaceholder": "e.g., name@example.com (optional)",
+    "tierGeneral": "General Question / Help Choosing",
+    "errRequired": "Please fill out this required field.",
+    "errPhone": "Please enter a valid phone or WhatsApp number (at least 7 digits).",
+    "errEmail": "Please enter a valid email address, or leave this field blank."
   },
   "applyPage": {
     "eyebrow": "Part-Time Healthcare Roles · Bharatpur Wards 1–12",

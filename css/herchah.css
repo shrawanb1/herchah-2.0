@@ -491,21 +491,52 @@ p {
   gap: 1.25rem;
 }
 
-.hero-cta-row {
+.hero-cta-group {
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-start;
   gap: 0.85rem;
   margin-top: 0.35rem;
 }
 
-.hero-cta-row .btn {
+.hero-cta-stack {
+  display: grid;
+  gap: 0.65rem;
+  flex: 1 1 14rem;
+}
+
+.hero-cta-group > .btn {
   flex: 1 1 14rem;
 }
 
 @media (min-width: 40rem) {
-  .hero-cta-row .btn {
+  .hero-cta-stack {
+    flex: 0 1 auto;
+    min-width: 14.5rem;
+  }
+  .hero-cta-group > .btn {
     flex: 0 1 auto;
   }
+}
+
+.plans-contact-bar {
+  margin-top: 1.5rem;
+  background: var(--color-golden-soft);
+  border: 1.5px solid var(--color-terai);
+  border-radius: var(--radius-petal);
+  padding: clamp(1.25rem, 2.8vw, 1.75rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+.plans-contact-copy {
+  display: grid;
+  gap: 0.35rem;
+  max-width: 40rem;
 }
 
 .trust-strip {
