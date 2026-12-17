@@ -1237,3 +1237,203 @@ dialog.inquiry-dialog::backdrop {
     transition: none;
   }
 }
+
+/* ==========================================================================
+   Refined Preview Formats, Core Cadence Selector, Apply Strip & Mobile Bar
+   ========================================================================== */
+
+.phone-preview-shell {
+  background: var(--color-terai-deep);
+  border: 2px solid rgba(242, 227, 198, 0.25);
+  border-radius: 2rem;
+  padding: 0.7rem;
+  box-shadow: var(--shadow-float);
+}
+
+.phone-status-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.15rem 0.65rem 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: rgba(242, 227, 198, 0.8);
+}
+
+.phone-speaker-pill {
+  width: 3.75rem;
+  height: 0.35rem;
+  border-radius: 999px;
+  background: rgba(242, 227, 198, 0.22);
+}
+
+.visit-card {
+  border-radius: 1.4rem;
+}
+
+.format-controls-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.format-controls-wrap .mode-switch-bar {
+  margin-bottom: 0;
+}
+
+.whatsapp-mock {
+  background: #ece5dd;
+  border-radius: 1rem;
+  padding: 0.9rem;
+  border: 1px solid var(--color-border);
+}
+
+.whatsapp-bubble {
+  background: #ffffff;
+  color: #111b21;
+  border-radius: 0.25rem 0.95rem 0.95rem 0.95rem;
+  padding: 0.85rem 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.52;
+  white-space: pre-wrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  border-left: 4px solid #25d366;
+}
+
+.visit-card[data-mode="alert"] .whatsapp-bubble {
+  border-left-color: var(--color-brick);
+}
+
+.email-mock {
+  background: var(--color-golden-soft);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.email-mock-head {
+  padding: 0.75rem 1rem;
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.88rem;
+}
+
+.email-mock-body {
+  padding: 0.9rem 1rem;
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+  line-height: 1.52;
+}
+
+.copy-sample-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding-top: 0.25rem;
+}
+
+.cadence-selector {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.cadence-btn {
+  appearance: none;
+  min-height: 44px;
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.75rem;
+  border: 1.5px solid var(--color-border);
+  background: var(--color-golden-soft);
+  color: var(--color-terai);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.cadence-btn[aria-pressed="true"] {
+  background: var(--color-terai);
+  color: var(--color-golden);
+  border-color: var(--color-terai);
+}
+
+.apply-metrics-grid {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1.35rem;
+}
+
+@media (min-width: 44rem) {
+  .apply-metrics-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.apply-metric-tile {
+  background: var(--color-golden-soft);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-petal-sm);
+  padding: 0.9rem 1rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.apply-process-box {
+  background: var(--color-golden-soft);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-petal-sm);
+  padding: 1rem 1.15rem;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+}
+
+/* Mobile Sticky Action Bar (< 52rem) */
+.mobile-sticky-bar {
+  position: fixed;
+  bottom: 0;
+  inset-inline: 0;
+  z-index: 65;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom, 0px));
+  background: rgba(250, 243, 228, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--color-border);
+  box-shadow: 0 -8px 24px rgba(20, 43, 28, 0.12);
+  transition: transform 220ms ease, opacity 220ms ease;
+}
+
+.mobile-sticky-bar.is-hidden {
+  transform: translateY(105%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mobile-sticky-bar .btn {
+  min-height: 48px;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.92rem;
+}
+
+@media (min-width: 52rem) {
+  .mobile-sticky-bar {
+    display: none;
+  }
+}
+
+@media (max-width: 51.99rem) {
+  body[data-page="home"] .site-footer {
+    padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px));
+  }
+}

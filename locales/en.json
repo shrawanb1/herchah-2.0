@@ -88,7 +88,20 @@
     "alertBpValue": "168 / 102 mmHg",
     "alertMedsValue": "No (Morning tablet missed)",
     "alertNurseQuote": "“Aama felt mild morning dizziness. BP measured twice at 168/102 mmHg and morning tablet was still in the strip. Escalated directly to Bharatpur Senior RN Lead.”",
-    "alertFlagText": "Triggered: Systolic BP > 160 mmHg · Diastolic BP > 100 mmHg · Medication Adherence: No"
+    "alertFlagText": "Triggered: Systolic BP > 160 mmHg · Diastolic BP > 100 mmHg · Medication Adherence: No",
+    "viewLabel": "Format:",
+    "viewCardBtn": "Visit Card",
+    "viewWhatsappBtn": "WhatsApp Message",
+    "viewEmailBtn": "Email Digest",
+    "copyBtn": "Copy Sample Update",
+    "copiedBtn": "Copied to Clipboard!",
+    "rbsLabel": "Blood Glucose (Optional)",
+    "rbsValue": "112 mg/dL",
+    "whatsappNormal": "*Herchah Visit Update — Ward 10 (Chaubiskothi)*\nParent: Sita Devi (Today, 10:30 AM NPT)\nVisitor: Sita Adhikari (NNC Verified)\n\n• BP: 128/80 mmHg\n• Pulse: 74 bpm\n• Temp: 36.8 °C (98.2 °F)\n• Daily Medicines: Taken as scheduled\n\nNote: Had dal-bhat on time, drank water well, and walked comfortably in the courtyard.\nStatus: All routine checks steady.",
+    "whatsappAlert": "*[ESCALATION ACTIVE] Herchah Visit — Ward 10*\nParent: Sita Devi (Today, 10:30 AM NPT)\nVisitor: Sita Adhikari (NNC Verified)\n\n• BP: 168/102 mmHg [FLAG: >160/100]\n• Pulse: 74 bpm\n• Temp: 36.8 °C (98.2 °F)\n• Daily Medicines: No (Morning tablet missed)\n\nNote: Mild morning dizziness reported. Routed immediately to Bharatpur Senior RN Lead (monitoring threshold exceeded — no automated diagnosis).",
+    "emailSubjectNormal": "Herchah Steady Check-In: Aama (Ward 10) — 10:30 AM NPT",
+    "emailSubjectAlert": "[RN Escalation] Herchah Check-In Threshold Flagged — Aama (Ward 10)",
+    "portalCta": "Inspect full Care Visitor & Family Dashboard preview →"
   },
   "plans": {
     "eyebrow": "Pilot Plans & Bharatpur Geofence",
@@ -127,7 +140,29 @@
     "contactCardTitle": "Questions about our plans or parents’ needs?",
     "contactCardDesc": "Speak directly with our Bharatpur care coordinator. Share your phone number (email is optional) and we will explain check-in schedules and consent in plain words.",
     "contactCardBtn": "Contact Us",
-    "wardOutsideOption": "Other Ward (13–29 Waitlist)"
+    "wardOutsideOption": "Other Ward (13–29 Waitlist)",
+    "wardNames": {
+      "1": "Devghat / Narayani Riverside",
+      "2": "Kshetrapur",
+      "3": "Pulchowk / Belchowk",
+      "4": "Lankhu",
+      "5": "Kalyanpur",
+      "6": "Gitanagar",
+      "7": "Krishnapur",
+      "8": "Gauriganj",
+      "9": "Sharadpur",
+      "10": "Chaubiskothi / Hospital Road",
+      "11": "Bhojad / Ganeshsthan",
+      "12": "Milan Chowk / Hakim Chowk"
+    },
+    "wardInMsgNamed": "Ward {ward} ({area}) is inside our Bharatpur Core Pilot Zone (Wards 1–12). Eligible for active doorstep visits.",
+    "coreCadenceLabel": "Choose weekly visits:",
+    "coreCadence2": "2 visits / week ($69)",
+    "coreCadence3": "3 visits / week ($89)",
+    "corePrice69": "$69",
+    "corePrice89": "$89",
+    "mobileStickyPlans": "Plans & Wards",
+    "mobileStickyContact": "Contact Us"
   },
   "inquiryModal": {
     "title": "Contact Us & Request a Callback",
@@ -206,7 +241,18 @@
     "errScope": "Please confirm the Care Visitor monitoring scope before submitting.",
     "successTitle": "Application Received!",
     "successBody": "Thank you, {name}! Our Bharatpur Senior Nurse Lead will verify your {council} registration ({reg}) within 48 hours and contact you on {phone}.",
-    "editBtn": "Review or Submit Another"
+    "editBtn": "Review or Submit Another",
+    "shiftStatsTitle": "What part-time shifts look like in Bharatpur",
+    "shiftStat1Label": "Visits per morning window",
+    "shiftStat1Val": "~5 nearby homes",
+    "shiftStat2Label": "Scheduling",
+    "shiftStat2Val": "Daytime only (Zero nights)",
+    "shiftStat3Label": "Clinical escalation",
+    "shiftStat3Val": "Senior RN Lead on call",
+    "processTitle": "Simple 3-Step Verification Process",
+    "processStep1": "1. Submit Form (2 mins): Share your Bharatpur ward, qualification & council number.",
+    "processStep2": "2. NNC / NHPC Verification (Within 48 hrs): Our Senior Nurse Lead confirms your council ID.",
+    "processStep3": "3. Neighborhood Pairing: Get matched with elders in Wards 1–12 close to your home."
   },
   "footer": {
     "brandDesc": "Trusted doorstep eldercare monitoring in Bharatpur Core Wards 1–12 for Nepali families living across Australia, the UK, the US, and the Gulf.",

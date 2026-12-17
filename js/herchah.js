@@ -23,6 +23,8 @@ const QUAL_TO_COUNCIL = {
 const dictCache = {};
 let currentLang = "en";
 let currentSampleMode = "normal";
+let currentSampleView = "card";
+let currentCorePrice = "69";
 
 function getByPath(obj, path) {
   return path.split(".").reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : undefined), obj);
@@ -202,25 +204,70 @@ function renderSampleVisitCard(dict) {
   if (medsVal) medsVal.textContent = isAlert ? dict.sample.alertMedsValue : dict.sample.medsValue;
   if (quoteEl) quoteEl.textContent = isAlert ? dict.sample.alertNurseQuote : dict.sample.nurseQuote;
   if (flagBanner) {
-    flagBanner.hidden = !isAlert;
+    flagBanner.hidden = !isAlert || currentSampleView !== "card";
     flagBanner.textContent = dict.sample.alertFlagText;
   }
+
+  const panelCard = document.getElementById("sample-view-card");
+  const panelWa = document.getElementById("sample-view-whatsapp");
+  const panelEmail = document.getElementById("sample-view-email");
+  const waBubble = document.getElementById("sample-wa-bubble");
+  const emailSubj = document.getElementById("sample-email-subject");
+  const emailBody = document.getElementById("sample-email-body");
+
+  const msgText = isAlert ? dict.sample.whatsappAlert : dict.sample.whatsappNormal;
+  if (waBubble) waBubble.textContent = msgText;
+  if (emailSubj) emailSubj.textContent = isAlert ? dict.sample.emailSubjectAlert : dict.sample.emailSubjectNormal;
+  if (emailBody) emailBody.textContent = msgText;
+
+  if (panelCard) panelCard.hidden = currentSampleView !== "card";
+  if (panelWa) panelWa.hidden = currentSampleView !== "whatsapp";
+  if (panelEmail) panelEmail.hidden = currentSampleView !== "email";
 
   document.querySelectorAll("[data-sample-mode]").forEach((btn) => {
     btn.setAttribute("aria-pressed", btn.dataset.sampleMode === currentSampleMode ? "true" : "false");
   });
+  document.querySelectorAll("[data-sample-view]").forEach((btn) => {
+    btn.setAttribute("aria-pressed", btn.dataset.sampleView === currentSampleView ? "true" : "false");
+  });
 }
 
 function initSampleSwitcher() {
-  const buttons = document.querySelectorAll("[data-sample-mode]");
-  if (!buttons.length) return;
-  buttons.forEach((btn) => {
+  document.querySelectorAll("[data-sample-mode]").forEach((btn) => {
     btn.addEventListener("click", () => {
       currentSampleMode = btn.dataset.sampleMode === "alert" ? "alert" : "normal";
       const dict = dictCache[currentLang];
       if (dict) renderSampleVisitCard(dict);
     });
   });
+
+  document.querySelectorAll("[data-sample-view]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const next = btn.dataset.sampleView;
+      currentSampleView = next === "whatsapp" || next === "email" ? next : "card";
+      const dict = dictCache[currentLang];
+      if (dict) renderSampleVisitCard(dict);
+    });
+  });
+
+  const copyBtn = document.getElementById("copy-sample-btn");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      const dict = dictCache[currentLang]?.sample;
+      if (!dict) return;
+      const text = currentSampleMode === "alert" ? dict.whatsappAlert : dict.whatsappNormal;
+      try {
+        await navigator.clipboard.writeText(text);
+        copyBtn.textContent = dict.copiedBtn || "Copied!";
+        setTimeout(() => {
+          const fresh = dictCache[currentLang]?.sample;
+          if (fresh) copyBtn.textContent = fresh.copyBtn;
+        }, 1800);
+      } catch {
+        // Ignore clipboard denial on non-HTTPS previews
+      }
+    });
+  }
 }
 
 function refreshWardResult(dict) {
@@ -236,8 +283,13 @@ function refreshWardResult(dict) {
   result.hidden = false;
   const eligible = val >= 1 && val <= 12;
   result.className = "ward-result " + (eligible ? "is-eligible" : "is-waitlist");
-  const tpl = eligible ? dict.plans.wardInMsg : dict.plans.wardOutMsg;
-  result.textContent = interpolate(tpl, { ward: val });
+  const area = dict.plans.wardNames && dict.plans.wardNames[String(val)];
+  if (eligible && area && dict.plans.wardInMsgNamed) {
+    result.textContent = interpolate(dict.plans.wardInMsgNamed, { ward: val, area });
+  } else {
+    const tpl = eligible ? dict.plans.wardInMsg : dict.plans.wardOutMsg;
+    result.textContent = interpolate(tpl, { ward: val });
+  }
 }
 
 function initWardChecker() {
@@ -247,6 +299,32 @@ function initWardChecker() {
     const dict = dictCache[currentLang];
     if (dict) refreshWardResult(dict);
   });
+}
+
+function initCadenceAndSticky() {
+  const priceEl = document.getElementById("core-price-display");
+  document.querySelectorAll("[data-core-cadence]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      currentCorePrice = btn.dataset.coreCadence === "89" ? "89" : "69";
+      document.querySelectorAll("[data-core-cadence]").forEach((b) => {
+        b.setAttribute("aria-pressed", b.dataset.coreCadence === currentCorePrice ? "true" : "false");
+      });
+      if (priceEl) priceEl.textContent = "$" + currentCorePrice;
+    });
+  });
+
+  const stickyBar = document.getElementById("mobile-sticky-bar");
+  const plansSec = document.getElementById("plans");
+  if (stickyBar && plansSec && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.some((e) => e.isIntersecting);
+        stickyBar.classList.toggle("is-hidden", visible);
+      },
+      { threshold: 0.08 }
+    );
+    io.observe(plansSec);
+  }
 }
 
 function initInquiryDialog() {
@@ -572,6 +650,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initDistanceBridge();
   initSampleSwitcher();
   initWardChecker();
+  initCadenceAndSticky();
   initInquiryDialog();
   initApplyForm();
 });

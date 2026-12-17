@@ -187,45 +187,79 @@
           <p class="lead" data-i18n="sample.subtitle">Every visit generates a straightforward summary—plus immediate senior nurse escalation if any clinician-approved threshold is crossed.</p>
         </div>
 
-        <div class="mode-switch-bar" data-reveal>
-          <span style="font-size: 0.9rem; font-weight: 600;" data-i18n="sample.toggleLabel">Preview mode:</span>
-          <button type="button" class="mode-btn" data-sample-mode="normal" aria-pressed="true" data-i18n="sample.modeNormalBtn">Steady Visit</button>
-          <button type="button" class="mode-btn" data-sample-mode="alert" aria-pressed="false" data-i18n="sample.modeAlertBtn">Escalation Example</button>
+        <div class="format-controls-wrap" data-reveal>
+          <div class="mode-switch-bar">
+            <span style="font-size: 0.9rem; font-weight: 600;" data-i18n="sample.toggleLabel">Preview mode:</span>
+            <button type="button" class="mode-btn" data-sample-mode="normal" aria-pressed="true" data-i18n="sample.modeNormalBtn">Steady Visit</button>
+            <button type="button" class="mode-btn" data-sample-mode="alert" aria-pressed="false" data-i18n="sample.modeAlertBtn">Escalation Example</button>
+          </div>
+          <div class="mode-switch-bar">
+            <span style="font-size: 0.9rem; font-weight: 600;" data-i18n="sample.viewLabel">Format:</span>
+            <button type="button" class="mode-btn" data-sample-view="card" aria-pressed="true" data-i18n="sample.viewCardBtn">Visit Card</button>
+            <button type="button" class="mode-btn" data-sample-view="whatsapp" aria-pressed="false" data-i18n="sample.viewWhatsappBtn">WhatsApp Message</button>
+            <button type="button" class="mode-btn" data-sample-view="email" aria-pressed="false" data-i18n="sample.viewEmailBtn">Email Digest</button>
+          </div>
         </div>
 
         <div class="sample-layout">
-          <article id="sample-visit-card" class="visit-card" data-mode="normal" data-reveal>
-            <div class="visit-card-head">
-              <strong data-i18n="sample.cardHeader">Aama’s Update · Today, 10:30 AM NPT</strong>
-              <span id="sample-status-badge" class="visit-status-pill" data-i18n="sample.cardBadgeNormal">All Routine Checks Steady</span>
+          <div class="phone-preview-shell" data-reveal>
+            <div class="phone-status-strip" aria-hidden="true">
+              <span>9:41 AM NPT</span>
+              <span class="phone-speaker-pill"></span>
+              <span>4G / Wi-Fi</span>
             </div>
 
-            <div id="sample-flag-banner" class="flag-callout-banner" hidden></div>
+            <article id="sample-visit-card" class="visit-card" data-mode="normal">
+              <div class="visit-card-head">
+                <strong data-i18n="sample.cardHeader">Aama’s Update · Today, 10:30 AM NPT</strong>
+                <span id="sample-status-badge" class="visit-status-pill" data-i18n="sample.cardBadgeNormal">All Routine Checks Steady</span>
+              </div>
 
-            <div class="vitals-grid">
-              <div id="tile-bp" class="vital-tile">
-                <span class="vital-label" data-i18n="sample.bpLabel">Blood Pressure</span>
-                <span id="val-bp" class="vital-val" data-i18n="sample.bpValue">128 / 80 mmHg</span>
-              </div>
-              <div class="vital-tile">
-                <span class="vital-label" data-i18n="sample.pulseLabel">Pulse</span>
-                <span class="vital-val" data-i18n="sample.pulseValue">74 bpm</span>
-              </div>
-              <div class="vital-tile">
-                <span class="vital-label" data-i18n="sample.tempLabel">Temperature</span>
-                <span class="vital-val" data-i18n="sample.tempValue">36.8 °C (98.2 °F)</span>
-              </div>
-              <div id="tile-meds" class="vital-tile">
-                <span class="vital-label" data-i18n="sample.medsLabel">Daily Medicines</span>
-                <span id="val-meds" class="vital-val" data-i18n="sample.medsValue">Taken as scheduled</span>
-              </div>
-            </div>
+              <div id="sample-flag-banner" class="flag-callout-banner" hidden></div>
 
-            <div class="nurse-note-box">
-              <span class="vital-label" data-i18n="sample.nurseQuoteLabel">Care Visitor Note · Sita Adhikari (NNC Verified)</span>
-              <p id="sample-nurse-quote" data-i18n="sample.nurseQuote">“Aama had dal-bhat on time, drank water well, and walked comfortably in the courtyard. Morning BP tablet verified in her pillbox.”</p>
-            </div>
-          </article>
+              <div id="sample-view-card" style="display: grid; gap: 1rem;">
+                <div class="vitals-grid">
+                  <div id="tile-bp" class="vital-tile">
+                    <span class="vital-label" data-i18n="sample.bpLabel">Blood Pressure</span>
+                    <span id="val-bp" class="vital-val" data-i18n="sample.bpValue">128 / 80 mmHg</span>
+                  </div>
+                  <div class="vital-tile">
+                    <span class="vital-label" data-i18n="sample.pulseLabel">Pulse</span>
+                    <span class="vital-val" data-i18n="sample.pulseValue">74 bpm</span>
+                  </div>
+                  <div class="vital-tile">
+                    <span class="vital-label" data-i18n="sample.tempLabel">Temperature</span>
+                    <span class="vital-val" data-i18n="sample.tempValue">36.8 °C (98.2 °F)</span>
+                  </div>
+                  <div id="tile-meds" class="vital-tile">
+                    <span class="vital-label" data-i18n="sample.medsLabel">Daily Medicines</span>
+                    <span id="val-meds" class="vital-val" data-i18n="sample.medsValue">Taken as scheduled</span>
+                  </div>
+                </div>
+
+                <div class="nurse-note-box">
+                  <span class="vital-label" data-i18n="sample.nurseQuoteLabel">Care Visitor Note · Sita Adhikari (NNC Verified)</span>
+                  <p id="sample-nurse-quote" data-i18n="sample.nurseQuote">“Aama had dal-bhat on time, drank water well, and walked comfortably in the courtyard. Morning BP tablet verified in her pillbox.”</p>
+                </div>
+              </div>
+
+              <div id="sample-view-whatsapp" class="whatsapp-mock" hidden>
+                <div id="sample-wa-bubble" class="whatsapp-bubble"></div>
+              </div>
+
+              <div id="sample-view-email" class="email-mock" hidden>
+                <div class="email-mock-head">
+                  <strong>Subject:</strong> <span id="sample-email-subject"></span>
+                </div>
+                <div id="sample-email-body" class="email-mock-body"></div>
+              </div>
+
+              <div class="copy-sample-row">
+                <button type="button" id="copy-sample-btn" class="btn btn-outline-terai" style="min-height: 42px; padding: 0.45rem 1rem; font-size: 0.86rem;" data-i18n="sample.copyBtn">Copy Sample Update</button>
+                <a href="https://herchah-app.vercel.app/handoff" target="_blank" rel="noopener noreferrer" style="font-size: 0.85rem; font-weight: 700; color: var(--color-terai-muted);" data-i18n="sample.portalCta">Inspect full Care Visitor &amp; Family Dashboard preview →</a>
+              </div>
+            </article>
+          </div>
 
           <aside class="alert-panel" data-reveal>
             <span class="alert-badge-light" data-i18n="sample.alertBadge">Senior Nurse Escalation Active</span>
@@ -274,8 +308,15 @@
               <span class="eyebrow" data-i18n="plans.coreBadge">Australia · UK · US Diaspora</span>
               <h3 data-i18n="plans.coreName">Core Diaspora Tier</h3>
               <div class="plan-price-row">
-                <span class="plan-price" data-i18n="plans.corePrice">$69–$89</span>
+                <span id="core-price-display" class="plan-price">$69</span>
                 <span style="color: var(--color-terai-muted); font-weight: 600;" data-i18n="plans.corePer">/ month</span>
+              </div>
+              <div style="display: grid; gap: 0.4rem;">
+                <span style="font-size: 0.82rem; font-weight: 700; color: var(--color-terai-muted);" data-i18n="plans.coreCadenceLabel">Choose weekly visits:</span>
+                <div class="cadence-selector" role="group" aria-label="Weekly visit cadence">
+                  <button type="button" class="cadence-btn" data-core-cadence="69" aria-pressed="true" data-i18n="plans.coreCadence2">2 visits / week ($69)</button>
+                  <button type="button" class="cadence-btn" data-core-cadence="89" aria-pressed="false" data-i18n="plans.coreCadence3">3 visits / week ($89)</button>
+                </div>
               </div>
               <p data-i18n="plans.coreDesc">2–3 in-person nurse or health worker check-ins every week, bilingual WhatsApp/Email summaries, vitals history, and prompt RN escalation.</p>
               <ul class="plan-list">
@@ -427,5 +468,11 @@
       </div>
     </div>
   </dialog>
+
+  <!-- Mobile Sticky Bottom Quick Bar -->
+  <div id="mobile-sticky-bar" class="mobile-sticky-bar" role="region" aria-label="Quick actions">
+    <a class="btn btn-outline-terai" href="#plans" data-i18n="plans.mobileStickyPlans">Plans &amp; Wards</a>
+    <button type="button" class="btn btn-marigold" data-open-inquiry="general" data-i18n="plans.mobileStickyContact">Contact Us</button>
+  </div>
 </body>
 </html>
