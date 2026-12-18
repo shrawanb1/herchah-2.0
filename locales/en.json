@@ -1,7 +1,8 @@
 {
   "meta": {
     "homeTitle": "Herchah — Eldercare Monitoring in Bharatpur for Nepali Diaspora Families",
-    "applyTitle": "Care Visitor Part-Time Application — Herchah Bharatpur"
+    "applyTitle": "Care Visitor Part-Time Application — Herchah Bharatpur",
+    "portalTitle": "Herchah 2.0 — Portal Logins (Family, Caregiver, Nursing Supervisor & Admin)"
   },
   "nav": {
     "brand": "Herchah",
@@ -14,7 +15,8 @@
     "apply": "Care Visitor Jobs",
     "langToggleLabel": "Language",
     "langEn": "EN",
-    "langNe": "नेपाली"
+    "langNe": "नेपाली",
+    "portals": "Portal Logins"
   },
   "hero": {
     "bridgeTag": "Real-Time Distance Bridge",
@@ -34,7 +36,8 @@
     "ctaPrimary": "See Family Plans",
     "ctaSecondary": "Health Worker? Apply Part-Time",
     "trustNote": "Licensed NNC & NHPC Care Visitors · Monitoring & escalation only (zero AI scores, zero diagnoses) · Parent privacy consent first",
-    "ctaContact": "Contact Us"
+    "ctaContact": "Contact Us",
+    "ctaPortals": "Open Portal Logins"
   },
   "why": {
     "eyebrow": "Why Families Choose Herchah",
@@ -263,5 +266,66 @@
     "complianceTitle": "Compliance & Trust Standards",
     "complianceText": "Individual Privacy Act 2075 consent gating · Public Health Service Act 2075 municipal clinic alignment · DoCSCP E-Commerce Act 2081 · Labor Act 2074 / SSF · VAT Schedule 1 review.",
     "copyright": "© 2026 Herchah Bharatpur Pilot. Deterministic monitoring & escalation only."
+  },
+  "portal": {
+    "eyebrow": "Herchah 2.0 · Unified Care & Operations Platform",
+    "title": "Choose your Herchah portal",
+    "subtitle": "Separate secure login windows for Children & Families abroad, Door-to-Door Caregivers, Nursing Supervisors, and Operations Admins.",
+    "sessionPrefix": "Signed in as",
+    "signOut": "Sign Out",
+    "switchNotice": "You are currently signed in as {currentRole}. Click below or Sign Out to test {targetRole}.",
+    "emailLabel": "Account Email",
+    "passwordLabel": "Password",
+    "signInBtn": "Sign In to {portal}",
+    "demoHeading": "Quick Demo Login (2 Test Users Available):",
+    "demoOneTap": "Use Demo",
+    "demoPasswordHint": "Password for all demo accounts: Herchah@2026",
+    "roles": {
+      "family": {
+        "tab": "Children / Family",
+        "title": "Children & Family Portal",
+        "subtitle": "Live parent health check-ins, Nurse NNC/NHPC IDs, WhatsApp updates & Privacy Act 2075 consent status.",
+        "loginHint": "Sign in to view your parents' Bharatpur check-ins and baseline health record."
+      },
+      "visitor": {
+        "tab": "Caregiver Visits",
+        "title": "Door-to-Door Caregiver Portal",
+        "subtitle": "Mobile-first Bharatpur home check-in form with °F→°C conversion, photo compression & offline draft queue.",
+        "loginHint": "Sign in with your NNC or NHPC Care Visitor account to log doorstep vitals."
+      },
+      "supervisor": {
+        "tab": "Nursing Supervisor",
+        "title": "Nursing Supervisor Portal",
+        "subtitle": "Deterministic escalation queue for flagged BP, Pulse, Temp & missed medicines + RN sign-off resolution.",
+        "loginHint": "Sign in with your Nursing Supervisor account to review and resolve escalated visits."
+      },
+      "admin": {
+        "tab": "Admin Access",
+        "title": "Admin Operations Console",
+        "subtitle": "Manage families, assign Caregivers, verify 2075 Privacy consent, and track inquiries & nurse applications.",
+        "loginHint": "Sign in with your Bharatpur Operations Admin account."
+      }
+    },
+    "caregiverForm": {
+      "registerLabel": "Nepali Vitals Label Register:",
+      "regCodeMixed": "Code-Mixed Clinical Nepali",
+      "regFormal": "Formal Nepali",
+      "parentLabel": "Assigned Parent (Ward 1–12)",
+      "sysLabel": "Systolic BP (mmHg)",
+      "diaLabel": "Diastolic BP (mmHg)",
+      "pulseLabel": "Pulse (bpm)",
+      "tempFLabel": "Body Temp (°F)",
+      "rbsLabel": "Random Blood Sugar / RBS (mg/dL, optional)",
+      "medsLabel": "Medication Adherence",
+      "medsYes": "Yes — Taken as scheduled",
+      "medsNo": "No — Missed / unclear",
+      "moodLabel": "Mood & General Observations",
+      "followupLabel": "Flag for Senior RN Supervisor follow-up",
+      "photoLabel": "Visit Photo (auto-compressed <= 1280px JPEG)",
+      "submitBtn": "Submit Check-In Visit",
+      "saveDraftBtn": "Save Offline Draft",
+      "syncBtn": "Sync Offline Queue",
+      "recentTitle": "Your Recent Doorstep Check-Ins"
+    }
   }
 }

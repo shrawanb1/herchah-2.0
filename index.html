@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/herchah.css">
+  <script src="vendor/supabase.min.js"></script>
   <script type="module" src="js/herchah.js"></script>
 </head>
 <body data-page="home">
@@ -33,6 +34,8 @@
         <li><a href="#how-it-works" data-i18n="nav.howItWorks">How It Works</a></li>
         <li><a href="#plans" data-i18n="nav.plans">Plans &amp; Wards</a></li>
         <li><a href="apply.html" data-i18n="nav.apply">Care Visitor Jobs</a></li>
+      <li><a href="portal.html" data-i18n="nav.portals">Portal Logins</a></li>
+        <li><a href="portal.html" data-i18n="nav.portals">Portal Logins</a></li>
       </ul>
 
       <div class="nav-actions">
@@ -61,6 +64,7 @@
       <li><a href="#how-it-works" data-i18n="nav.howItWorks">How It Works</a></li>
       <li><a href="#plans" data-i18n="nav.plans">Plans &amp; Wards</a></li>
       <li><a href="apply.html" data-i18n="nav.apply">Care Visitor Jobs</a></li>
+      <li><a href="portal.html" data-i18n="nav.portals">Portal Logins</a></li>
     </ul>
   </aside>
 
@@ -78,6 +82,7 @@
               <a class="btn btn-marigold" href="#plans" data-i18n="hero.ctaPrimary">See Family Plans</a>
               <button type="button" class="btn btn-terai" data-open-inquiry="general" data-i18n="hero.ctaContact">Contact Us</button>
             </div>
+            <a class="btn btn-outline-terai" href="portal.html" data-i18n="hero.ctaPortals">Open Portal Logins</a>
             <a class="btn btn-outline-terai" href="apply.html" data-i18n="hero.ctaSecondary">Health Worker? Apply Part-Time</a>
           </div>
 
@@ -256,7 +261,7 @@
 
               <div class="copy-sample-row">
                 <button type="button" id="copy-sample-btn" class="btn btn-outline-terai" style="min-height: 42px; padding: 0.45rem 1rem; font-size: 0.86rem;" data-i18n="sample.copyBtn">Copy Sample Update</button>
-                <a href="https://herchah-app.vercel.app/handoff" target="_blank" rel="noopener noreferrer" style="font-size: 0.85rem; font-weight: 700; color: var(--color-terai-muted);" data-i18n="sample.portalCta">Inspect full Care Visitor &amp; Family Dashboard preview →</a>
+                <a href="portal.html" style="font-size: 0.85rem; font-weight: 700; color: var(--color-terai-muted);" data-i18n="sample.portalCta">Inspect full Care Visitor &amp; Family Dashboard preview →</a>
               </div>
             </article>
           </div>
@@ -369,6 +374,40 @@
             <h3 data-i18n="plans.privacyTitle">Protected by Nepali Law &amp; Parent Consent First</h3>
             <p data-i18n="plans.privacyBody">Under Nepal’s Individual Privacy Act, 2075, baseline health history is unlocked ONLY after your parent gives signed or thumbprinted informed consent in Nepali. Herchah operates with Bharatpur Municipal Clinic registration/affiliation review, DoCSCP E-Commerce Act 2081 readiness, full-time Labor Act 2074 / SSF standards, and VAT Schedule 1 review.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Portal Login Entry Windows -->
+    <section class="section section-terai">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow" data-i18n="portal.eyebrow">Herchah 2.0 · Unified Care &amp; Operations Platform</span>
+          <h2 data-i18n="portal.title">Choose your Herchah portal</h2>
+          <p class="lead" data-i18n="portal.subtitle">Separate secure login windows for Children &amp; Families abroad, Door-to-Door Caregivers, Nursing Supervisors, and Operations Admins.</p>
+        </div>
+
+        <div class="portal-launch-grid">
+          <article class="card-petal card-dark-panel" data-reveal>
+            <h3 data-i18n="portal.roles.family.tab">Children / Family</h3>
+            <p style="font-size:0.92rem; color:rgba(242,227,198,0.85);" data-i18n="portal.roles.family.subtitle">Live parent health check-ins, Nurse NNC/NHPC IDs, WhatsApp updates &amp; Privacy Act 2075 consent status.</p>
+            <a class="btn btn-marigold" href="portal.html?role=family" style="min-height:44px;" data-i18n="portal.roles.family.tab">Children / Family</a>
+          </article>
+          <article class="card-petal card-dark-panel" data-reveal>
+            <h3 data-i18n="portal.roles.visitor.tab">Caregiver Visits</h3>
+            <p style="font-size:0.92rem; color:rgba(242,227,198,0.85);" data-i18n="portal.roles.visitor.subtitle">Mobile-first Bharatpur home check-in form with °F→°C conversion, photo compression &amp; offline draft queue.</p>
+            <a class="btn btn-outline-golden" href="portal.html?role=visitor" style="min-height:44px;" data-i18n="portal.roles.visitor.tab">Caregiver Visits</a>
+          </article>
+          <article class="card-petal card-dark-panel" data-reveal>
+            <h3 data-i18n="portal.roles.supervisor.tab">Nursing Supervisor</h3>
+            <p style="font-size:0.92rem; color:rgba(242,227,198,0.85);" data-i18n="portal.roles.supervisor.subtitle">Deterministic escalation queue for flagged BP, Pulse, Temp &amp; missed medicines + RN sign-off resolution.</p>
+            <a class="btn btn-outline-golden" href="portal.html?role=supervisor" style="min-height:44px;" data-i18n="portal.roles.supervisor.tab">Nursing Supervisor</a>
+          </article>
+          <article class="card-petal card-dark-panel" data-reveal>
+            <h3 data-i18n="portal.roles.admin.tab">Admin Access</h3>
+            <p style="font-size:0.92rem; color:rgba(242,227,198,0.85);" data-i18n="portal.roles.admin.subtitle">Manage families, assign Caregivers, verify 2075 Privacy consent, and track inquiries &amp; nurse applications.</p>
+            <a class="btn btn-outline-golden" href="portal.html?role=admin" style="min-height:44px;" data-i18n="portal.roles.admin.tab">Admin Access</a>
+          </article>
         </div>
       </div>
     </section>

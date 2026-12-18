@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1c3a27">
+  <title>Herchah 2.0 — Portal Logins (Family, Caregiver, Nursing Supervisor &amp; Admin)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/herchah.css">
+  <script src="vendor/supabase.min.js"></script>
+  <script type="module" src="js/herchah.js"></script>
+  <script type="module" src="js/portal.js"></script>
+</head>
+<body data-page="portal">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="container nav-bar" aria-label="Primary navigation">
+      <a class="brand-link" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s-7-4.5-7-10a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.5-11 10-11 10z"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="nav.brand">Herchah</span>
+          <span class="brand-sub" data-i18n="nav.brandSub">Bharatpur, Nepal</span>
+        </span>
+      </a>
+
+      <ul class="nav-links-desktop">
+        <li><a href="index.html" data-i18n="nav.overview">Family Overview</a></li>
+        <li><a href="index.html#plans" data-i18n="nav.plans">Plans &amp; Wards</a></li>
+        <li><a href="apply.html" data-i18n="nav.apply">Care Visitor Jobs</a></li>
+        <li><a href="portal.html" aria-current="page" data-i18n="nav.portals">Portal Logins</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" data-i18n-aria-label="nav.langToggleLabel" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true" data-i18n="nav.langEn">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="ne" aria-pressed="false" data-i18n="nav.langNe">नेपाली</button>
+        </div>
+
+        <button type="button" class="menu-btn" popovertarget="mobile-nav-drawer" aria-controls="mobile-nav-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <span data-i18n="nav.menuOpen">Menu</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <aside id="mobile-nav-drawer" popover="auto" aria-label="Mobile menu">
+    <div class="drawer-head">
+      <span class="brand-name" data-i18n="nav.brand">Herchah</span>
+      <button type="button" class="drawer-close" popovertarget="mobile-nav-drawer" popovertargetaction="hide" data-i18n-aria-label="nav.menuClose" aria-label="Close menu">&times;</button>
+    </div>
+    <ul class="drawer-list">
+      <li><a href="index.html" data-i18n="nav.overview">Family Overview</a></li>
+      <li><a href="index.html#plans" data-i18n="nav.plans">Plans &amp; Wards</a></li>
+      <li><a href="apply.html" data-i18n="nav.apply">Care Visitor Jobs</a></li>
+      <li><a href="portal.html" aria-current="page" data-i18n="nav.portals">Portal Logins</a></li>
+    </ul>
+  </aside>
+
+  <main id="main-content">
+    <section class="section section-golden" style="padding-block: clamp(1.75rem, 3.5vw, 3rem) clamp(2.5rem, 5vw, 4.5rem);">
+      <div class="container" style="display: grid; gap: 1.35rem;">
+        <div style="display: grid; gap: 0.65rem; max-width: 48rem;">
+          <span class="eyebrow" data-i18n="portal.eyebrow">Herchah 2.0 · Unified Care &amp; Operations Platform</span>
+          <h1 style="font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem);" data-i18n="portal.title">Choose your Herchah portal</h1>
+          <p class="lead" data-i18n="portal.subtitle">Separate secure login windows for Children &amp; Families abroad, Door-to-Door Caregivers, Nursing Supervisors, and Operations Admins.</p>
+        </div>
+
+        <!-- 4 Portal Role Tabs -->
+        <div class="portal-tabs-bar" role="tablist" aria-label="Herchah Portals">
+          <button type="button" class="portal-tab-btn" role="tab" data-portal-tab="family" aria-selected="true" data-i18n="portal.roles.family.tab">Children / Family</button>
+          <button type="button" class="portal-tab-btn" role="tab" data-portal-tab="visitor" aria-selected="false" data-i18n="portal.roles.visitor.tab">Caregiver Visits</button>
+          <button type="button" class="portal-tab-btn" role="tab" data-portal-tab="supervisor" aria-selected="false" data-i18n="portal.roles.supervisor.tab">Nursing Supervisor</button>
+          <button type="button" class="portal-tab-btn" role="tab" data-portal-tab="admin" aria-selected="false" data-i18n="portal.roles.admin.tab">Admin Access</button>
+        </div>
+
+        <!-- Active Authenticated Session Strip -->
+        <div id="session-banner" class="session-banner" hidden>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;">
+            <span class="badge-pill is-gold" id="session-role-badge">ROLE</span>
+            <span id="session-user-text" style="font-weight: 600;"></span>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+            <button type="button" id="jump-active-workspace-btn" class="btn btn-outline-golden" style="min-height: 40px; padding: 0.4rem 0.9rem; font-size: 0.85rem;" hidden>Open Active Workspace</button>
+            <button type="button" id="signout-btn" class="btn btn-marigold" style="min-height: 40px; padding: 0.4rem 0.95rem; font-size: 0.85rem;" data-i18n="portal.signOut">Sign Out</button>
+          </div>
+        </div>
+
+        <!-- Role Login Window (Rendered per active Portal Tab when signed out or testing another role) -->
+        <section id="portal-login-window" class="login-window-card" aria-live="polite">
+          <div style="display: grid; gap: 0.45rem;">
+            <span id="login-role-pill" class="badge-pill is-terai" style="width: fit-content;">Portal Login</span>
+            <h2 id="login-role-title" style="font-size: var(--text-h3);">Children &amp; Family Portal</h2>
+            <p id="login-role-subtitle" style="color: var(--color-terai-muted); font-size: 0.95rem;"></p>
+          </div>
+
+          <div id="login-switch-notice" class="notice-bar is-warn" hidden></div>
+
+          <form id="portal-login-form" style="display: grid; gap: 0.95rem;">
+            <div class="field">
+              <label for="login-email" data-i18n="portal.emailLabel">Account Email</label>
+              <input id="login-email" class="input" type="email" autocomplete="email" required placeholder="name@herchah.org">
+            </div>
+            <div class="field">
+              <label for="login-password" data-i18n="portal.passwordLabel">Password</label>
+              <input id="login-password" class="input" type="password" autocomplete="current-password" required placeholder="••••••••">
+            </div>
+            <div id="login-error-box" class="notice-bar is-alert" hidden></div>
+            <button type="submit" id="login-submit-btn" class="btn btn-marigold">Sign In</button>
+          </form>
+
+          <!-- 2 Demo Credentials inside this Login Window -->
+          <div class="demo-box">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.4rem;">
+              <strong style="font-size: 0.88rem;" data-i18n="portal.demoHeading">Quick Demo Login (2 Test Users Available):</strong>
+              <span class="mono" style="font-size: 0.78rem; color: var(--color-terai-muted);" data-i18n="portal.demoPasswordHint">Password for all demo accounts: Herchah@2026</span>
+            </div>
+            <div id="demo-users-container" class="demo-users-grid"></div>
+          </div>
+        </section>
+
+        <!-- Authenticated Portal Workspace Mount Point -->
+        <section id="portal-workspace" class="workspace-stack" hidden></section>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="photo-lightbox" class="inquiry-dialog" aria-labelledby="lightbox-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h3 id="lightbox-title">Visit Verification Photo</h3>
+        <button type="button" class="drawer-close" id="lightbox-close-btn" aria-label="Close">&times;</button>
+      </div>
+      <img id="lightbox-img" src="" alt="Signed visit photograph" style="width: 100%; max-height: 65dvh; object-fit: contain; border-radius: 0.85rem;">
+      <p id="lightbox-caption" style="font-size: 0.88rem; color: var(--color-terai-muted);"></p>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top: 0; border-top: 0; padding-top: 0;">
+        <strong data-i18n="footer.complianceTitle">Compliance &amp; Trust Standards</strong>
+        <p data-i18n="footer.complianceText">Individual Privacy Act 2075 consent gating · Public Health Service Act 2075 municipal clinic alignment · DoCSCP E-Commerce Act 2081 · Labor Act 2074 / SSF · VAT Schedule 1 review.</p>
+        <p data-i18n="footer.copyright">© 2026 Herchah Bharatpur Pilot. Deterministic monitoring &amp; escalation only.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,3 +1,13 @@
+
+function getPublicSupabase() {
+  if (window.supabase && typeof window.supabase.createClient === "function") {
+    return window.supabase.createClient(
+      "https://lokseszoofjnprvrbrgn.supabase.co",
+      "sb_publishable_Wh-IIoDwqH5EUvZPwcrZaQ_lyyjytNm"
+    );
+  }
+  return null;
+}
 // Herchah Pure ES6+ Client Engine — Bilingual, Offline-Resilient & Accessible
 
 const STORAGE_LANG_KEY = "herchah_lang_v2";
@@ -400,7 +410,7 @@ function initInquiryDialog() {
     el.addEventListener("input", () => setFieldError(el, errId, ""));
   });
 
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const okName = validateInquiryField("name");
     const okPhone = validateInquiryField("phone");
@@ -413,6 +423,18 @@ function initInquiryDialog() {
       return;
     }
 
+    try {
+      const sb = getPublicSupabase();
+      if (sb) {
+        await sb.from("pilot_inquiries").insert({
+          full_name: nameEl.value.trim(),
+          phone: phoneEl.value.trim(),
+          email: emailEl.value.trim() || null,
+          bharatpur_ward: String(wardEl.value),
+          preferred_tier: document.getElementById("inq-tier")?.value || "general"
+        });
+      }
+    } catch {}
     const dict = dictCache[currentLang];
     const msgEl = document.getElementById("inquiry-success-body");
     if (msgEl && dict?.inquiryModal) {
@@ -590,7 +612,7 @@ function initApplyForm() {
     });
   }
 
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const checks = ["name", "phone", "ward", "qual", "council", "reg", "scope"];
     let firstInvalid = null;
@@ -612,6 +634,20 @@ function initApplyForm() {
       return;
     }
 
+    try {
+      const sb = getPublicSupabase();
+      if (sb) {
+        await sb.from("care_visitor_applications").insert({
+          full_name: fullNameEl.value.trim(),
+          phone: phoneEl.value.trim(),
+          preferred_ward: Number(wardEl.value),
+          qualification: qualEl.value,
+          licensing_council: getSelectedCouncil(),
+          council_registration_number: regEl.value.trim(),
+          preferred_shift: shiftEl.value || "morning"
+        });
+      }
+    } catch {}
     const dict = dictCache[currentLang]?.applyPage;
     const msgEl = document.getElementById("apply-success-body");
     if (msgEl && dict) {
