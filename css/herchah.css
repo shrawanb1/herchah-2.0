@@ -41,6 +41,8 @@
   box-sizing: border-box;
 }
 
+[hidden] { display: none !important; }
+
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
@@ -1839,8 +1841,10 @@ body[data-family-app="true"] #portal-main-section > .container {
 
 .family-app-shell {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0;
   width: 100%;
+  min-width: 0;
   padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
 }
 
@@ -1856,7 +1860,7 @@ body[data-family-app="true"] #portal-main-section > .container {
 
 .family-sub-name,
 .family-sub-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: clamp(1.08rem, 0.96rem + 0.5vw, 1.32rem);
   font-weight: 700;
   color: var(--color-terai-deep);
@@ -1888,8 +1892,22 @@ body[data-family-app="true"] #portal-main-section > .container {
   margin-inline: auto;
   padding: 1rem max(1rem, env(safe-area-inset-right, 1rem)) 1rem max(1rem, env(safe-area-inset-left, 1rem));
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
+  min-width: 0;
   overflow-wrap: break-word;
+}
+
+.family-screen-body > *,
+.card-petal,
+.metric-tile,
+.timeline-visit-card {
+  min-width: 0;
+}
+
+body[data-family-app="true"] .badge-pill {
+  white-space: normal;
+  max-width: 100%;
 }
 
 .fam-parent-selector-card {
@@ -1912,8 +1930,9 @@ body[data-family-app="true"] #portal-main-section > .container {
 
 .fam-parent-select {
   min-height: 48px;
-  width: auto;
-  flex: 1 1 14rem;
+  width: 100%;
+  min-width: 0;
+  flex: 1 1 12rem;
   max-width: 100%;
   font-weight: 700;
 }
@@ -1941,6 +1960,7 @@ body[data-family-app="true"] #portal-main-section > .container {
 .fam-module-grid,
 .fam-meta-grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.85rem;
 }
 
@@ -2113,7 +2133,7 @@ body[data-family-app="true"] #portal-main-section > .container {
   border-radius: 999px;
   background: #163828;
   color: var(--color-marigold);
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.05rem;
   display: grid;
