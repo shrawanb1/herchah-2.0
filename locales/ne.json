@@ -325,6 +325,32 @@
       "saveDraftBtn": "अफलाइन ड्राफ्ट सुरक्षित गर्नुहोस्",
       "syncBtn": "अफलाइन क्यु सिंक गर्नुहोस्",
       "recentTitle": "तपाईंका हालका घरदैलो भेटहरू"
+    },
+    "sampleTitle": "नमूना परिवार डेमो खाता",
+    "sampleDesc": "तयार आमाबुबा स्वास्थ्य विवरण (प्रकाश अधिकारी):",
+    "fillSampleEmail": "नमूना इमेल भर्नुहोस्",
+    "familyApp": {
+      "navFamily": "परिवार",
+      "navCare": "हेरचाह",
+      "navProfile": "प्रोफाइल",
+      "viewingParent": "आमाबुबाको विवरण:",
+      "seeAll": "सबै हेर्नुहोस् →",
+      "back": "← फर्कनुहोस्",
+      "latestTitle": "नवीनतम घरदैलो भेटको सार",
+      "historyTitle": "अघिल्ला घरदैलो भेटहरू",
+      "allVisitsPrefix": "सबै अघिल्ला भेटहरू",
+      "filterAll": "सबै भेट",
+      "filterSteady": "सामान्य",
+      "filterFlagged": "फ्ल्याग गरिएका",
+      "careTitle": "हालको हेरचाह व्यवस्था",
+      "extensibleTitle": "थप हेरचाह सेवाहरू",
+      "profileIdentity": "सदस्य पहिचान",
+      "enrolledParents": "दर्ता भएका आमाबुबा",
+      "subProtocol": "सदस्यता र बिलिङ विवरण",
+      "daysRemaining": "दिन बाँकी",
+      "recentInvoices": "हालका बिल तथा रसिदहरू",
+      "contactSupport": "सहायता सम्पर्क",
+      "signOut": "साइन आउट"
     }
   }
 }

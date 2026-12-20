@@ -132,6 +132,54 @@ export function generatePostVisitSummaries(visit, beneficiary, visitor) {
   return { whatsapp, emailSubject, emailBody };
 }
 
+export function generatePlainFamilySummary(visit, beneficiary, visitor, lang = "en") {
+  const cleanParent = String(beneficiary?.full_name || "Parent").replace(/\s*\([^)]*\)\s*$/g, "").trim();
+  const isNe = lang === "ne";
+  if (!visit) {
+    return isNe
+      ? `${cleanParent} को पहिलो घरदैलो स्वास्थ्य जाँचको प्रतीक्षामा छ।`
+      : `Awaiting the first Bharatpur doorstep check-in for ${cleanParent}.`;
+  }
+  const dt = new Date(visit.created_at || Date.now());
+  const nptTime = dt.toLocaleTimeString("en-US", { timeZone: "Asia/Kathmandu", hour: "numeric", minute: "2-digit" });
+  const nptDate = dt.toLocaleDateString("en-GB", { timeZone: "Asia/Kathmandu", day: "numeric", month: "short" });
+  const todayNpt = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kathmandu" });
+  const visitNptIso = dt.toLocaleDateString("en-CA", { timeZone: "Asia/Kathmandu" });
+  const isToday = todayNpt === visitNptIso;
+  const firstName = String(visitor?.full_name || "Care Visitor").split(" ")[0];
+  const cadreLower = String(visitor?.clinical_cadre || "").toLowerCase();
+  const isNurse = cadreLower.includes("nurse") || cadreLower.includes("anm") || visitor?.licensing_council === "NNC";
+  const caregiverLabelEn = visitor ? (isNurse ? `Nurse ${firstName}` : visitor.full_name) : "the Care Visitor";
+  const caregiverLabelNe = visitor ? (isNurse ? `नर्स ${firstName}` : visitor.full_name) : "केयर भिजिटर";
+  const tempC = visit.temp_c ?? fahrenheitToCelsius(visit.temp_f_input);
+  const rbsEn = visit.rbs_mg_dl ? `, and blood sugar (${visit.rbs_mg_dl} mg/dL)` : "";
+  const rbsNe = visit.rbs_mg_dl ? ` र सुगर (${visit.rbs_mg_dl} mg/dL)` : "";
+
+  if (visit.is_flagged) {
+    const reasons = (visit.flag_reasons || []).map(formatFlagReasonLabel).join(", ") || "flagged check-in";
+    const rnEn = visit.flag_resolved
+      ? `Our Senior RN Supervisor reviewed this alert${visit.resolution_notes ? ": " + visit.resolution_notes : " and recorded a follow-up."}`
+      : "Our Senior RN Supervisor is reviewing this alert for active follow-up.";
+    const rnNe = visit.flag_resolved
+      ? `वरिष्ठ नर्स सुपरभाइजरले यसको समीक्षा र फलोअप गरिसक्नुभएको छ${visit.resolution_notes ? " (" + visit.resolution_notes + ")" : ""}।`
+      : "वरिष्ठ नर्स सुपरभाइजरले तत्काल फलोअपको समीक्षा गर्दै हुनुहुन्छ।";
+    if (isNe) {
+      return `${isToday ? "आज" : nptDate} (${nptTime} NPT) ${caregiverLabelNe} सँगको जाँचमा ध्यान दिनुपर्ने संकेत (${reasons}) देखियो। ${rnNe}`;
+    }
+    return `${isToday ? "Today" : nptDate}'s check-in (${nptTime} NPT) with ${caregiverLabelEn} flagged an out-of-range reading (${reasons}). ${rnEn}`;
+  }
+
+  if (isNe) {
+    const medsNe = visit.medication_adherence ? "नियमित औषधी समयमै खानुभएको छ" : "औषधी छुटेको टिपोट गरिएको छ";
+    const noteNe = visit.mood_notes ? ` टिपोट: ${visit.mood_notes}` : "";
+    return `${isToday ? "आज" : nptDate} (${nptTime} NPT) ${caregiverLabelNe} सँगको घरदैलो जाँच सहज रूपमा सम्पन्न भयो। ${cleanParent} को रक्तचाप (${visit.systolic_bp}/${visit.diastolic_bp} mmHg), नाडी (${visit.pulse_bpm} bpm), तापक्रम (${tempC} °C)${rbsNe} सामान्य सीमाभित्र छन् र ${medsNe}।${noteNe}`;
+  }
+
+  const medsEn = visit.medication_adherence ? "daily medicines were taken on schedule" : "missed medicines were noted for follow-up";
+  const noteEn = visit.mood_notes ? ` Observation: ${visit.mood_notes}` : "";
+  return `${isToday ? "Today" : nptDate}'s check-in (${nptTime} NPT) with ${caregiverLabelEn} went smoothly. ${cleanParent}'s blood pressure (${visit.systolic_bp}/${visit.diastolic_bp} mmHg), pulse (${visit.pulse_bpm} bpm), and temperature (${tempC} °C)${rbsEn} stayed within a steady range, and ${medsEn}.${noteEn}`;
+}
+
 export async function compressVisitPhoto(file, maxWidth = 1280, quality = 0.75) {
   if (!file || !file.type.startsWith("image/")) throw new Error("Select a valid image file.");
   const originalKb = Math.round((file.size / 1024) * 10) / 10;

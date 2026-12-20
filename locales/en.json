@@ -325,6 +325,32 @@
       "saveDraftBtn": "Save Offline Draft",
       "syncBtn": "Sync Offline Queue",
       "recentTitle": "Your Recent Doorstep Check-Ins"
+    },
+    "sampleTitle": "Sample Family Demo Account",
+    "sampleDesc": "Pre-seeded diaspora parent data (Prakash Adhikari):",
+    "fillSampleEmail": "Use Sample Email",
+    "familyApp": {
+      "navFamily": "Family",
+      "navCare": "Care",
+      "navProfile": "Profile",
+      "viewingParent": "Viewing Parent:",
+      "seeAll": "See all →",
+      "back": "← Back",
+      "latestTitle": "Latest Post-Visit Summary",
+      "historyTitle": "Recent Visit History",
+      "allVisitsPrefix": "All Past Visits",
+      "filterAll": "All Visits",
+      "filterSteady": "Steady",
+      "filterFlagged": "Flagged",
+      "careTitle": "Current Care Setup",
+      "extensibleTitle": "Additional Care Services",
+      "profileIdentity": "Subscriber Identity",
+      "enrolledParents": "Enrolled Parent(s)",
+      "subProtocol": "Subscription & Billing Protocol",
+      "daysRemaining": "Days Remaining",
+      "recentInvoices": "Recent Billing & Invoices",
+      "contactSupport": "Contact Support",
+      "signOut": "Sign Out"
     }
   }
 }

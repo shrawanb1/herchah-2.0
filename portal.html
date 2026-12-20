@@ -67,9 +67,9 @@
   </aside>
 
   <main id="main-content">
-    <section class="section section-golden" style="padding-block: clamp(1.75rem, 3.5vw, 3rem) clamp(2.5rem, 5vw, 4.5rem);">
+    <section id="portal-main-section" class="section section-golden" style="padding-block: clamp(1.75rem, 3.5vw, 3rem) clamp(2.5rem, 5vw, 4.5rem);">
       <div class="container" style="display: grid; gap: 1.35rem;">
-        <div style="display: grid; gap: 0.65rem; max-width: 48rem;">
+        <div class="portal-hero-head" style="display: grid; gap: 0.65rem; max-width: 48rem;">
           <span class="eyebrow" data-i18n="portal.eyebrow">Herchah 2.0 · Unified Care &amp; Operations Platform</span>
           <h1 style="font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem);" data-i18n="portal.title">Choose your Herchah portal</h1>
           <p class="lead" data-i18n="portal.subtitle">Separate secure login windows for Children &amp; Families abroad, Door-to-Door Caregivers, Nursing Supervisors, and Operations Admins.</p>
@@ -105,6 +105,14 @@
 
           <div id="login-switch-notice" class="notice-bar is-warn" hidden></div>
 
+          <div id="family-sample-chip" class="sample-email-chip">
+            <div style="display: grid; gap: 0.15rem;">
+              <strong data-i18n="portal.sampleTitle">Sample Family Demo Account</strong>
+              <span style="font-size: 0.86rem; color: var(--color-terai-muted);"><span data-i18n="portal.sampleDesc">Pre-seeded diaspora parent data (Prakash Adhikari):</span> <code class="mono">family1@herchah.org</code></span>
+            </div>
+            <button type="button" id="fill-sample-family-email-btn" class="btn btn-outline-terai" style="min-height: 48px; padding: 0.45rem 0.9rem; font-size: 0.84rem;" data-i18n="portal.fillSampleEmail">Use Sample Email</button>
+          </div>
+
           <form id="portal-login-form" style="display: grid; gap: 0.95rem;">
             <div class="field">
               <label for="login-email" data-i18n="portal.emailLabel">Account Email</label>
@@ -125,7 +133,7 @@
     </section>
   </main>
 
-  <dialog id="photo-lightbox" class="inquiry-dialog" aria-labelledby="lightbox-title">
+  <dialog id="photo-lightbox" class="inquiry-dialog" closedby="any" aria-labelledby="lightbox-title">
     <div class="dialog-inner">
       <div class="dialog-head">
         <h3 id="lightbox-title">Visit Verification Photo</h3>
@@ -133,6 +141,19 @@
       </div>
       <img id="lightbox-img" src="" alt="Signed visit photograph" style="width: 100%; max-height: 65dvh; object-fit: contain; border-radius: 0.85rem;">
       <p id="lightbox-caption" style="font-size: 0.88rem; color: var(--color-terai-muted);"></p>
+    </div>
+  </dialog>
+
+  <dialog id="receipt-dialog" class="inquiry-dialog" closedby="any" aria-labelledby="receipt-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h3 id="receipt-title">Billing Receipt</h3>
+        <button type="button" class="drawer-close" id="receipt-close-btn" aria-label="Close">&times;</button>
+      </div>
+      <div id="receipt-dialog-body" class="receipt-body"></div>
+      <form method="dialog" style="display:flex; justify-content:flex-end;">
+        <button type="submit" class="btn btn-outline-terai" style="min-height:48px;">Close</button>
+      </form>
     </div>
   </dialog>
 
