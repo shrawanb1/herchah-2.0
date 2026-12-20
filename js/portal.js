@@ -1,7 +1,6 @@
 import {
   getSupabase,
   getActorProfile,
-  DEMO_ACCOUNTS,
   CLINICAL_BOUNDARY_NOTICE,
   fahrenheitToCelsius,
   evaluateVisitThresholds,
@@ -12,6 +11,7 @@ import {
 } from "./supabase-client.js";
 
 const OUTBOX_KEY = "herchah_caregiver_outbox_v2";
+const getOutboxKey = (visitorId) => (visitorId ? `${OUTBOX_KEY}:${visitorId}` : OUTBOX_KEY);
 const VITALS_LABELS = {
   en: {
     sys: "Systolic BP (mmHg)",
@@ -122,33 +122,6 @@ function renderLoginWindow() {
 
   const errBox = document.getElementById("login-error-box");
   errBox.hidden = true;
-
-  const demoWrap = document.getElementById("demo-users-container");
-  const demos = DEMO_ACCOUNTS[selectedTab] || [];
-  demoWrap.innerHTML = demos
-    .map(
-      (d, idx) => `
-      <div class="demo-user-card">
-        <strong style="font-size:0.94rem;">${escapeHtml(d.label)}</strong>
-        <span class="mono" style="font-size:0.78rem; color:var(--color-terai-muted);">${escapeHtml(d.email)}</span>
-        <span style="font-size:0.8rem; color:var(--color-terai-muted);">${escapeHtml(d.meta)}</span>
-        <button type="button" class="btn btn-terai" data-demo-idx="${idx}" style="min-height:42px; padding:0.4rem 0.85rem; font-size:0.84rem; margin-top:0.25rem;">
-          Sign In as ${escapeHtml(d.label.split(" ")[0])}
-        </button>
-      </div>
-    `
-    )
-    .join("");
-
-  demoWrap.querySelectorAll("[data-demo-idx]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const demo = demos[Number(btn.dataset.demoIdx)];
-      if (!demo) return;
-      document.getElementById("login-email").value = demo.email;
-      document.getElementById("login-password").value = demo.password;
-      await performLogin(demo.email, demo.password);
-    });
-  });
 }
 
 async function performLogin(email, password) {
@@ -285,7 +258,7 @@ async function renderFamilyWorkspace(mount) {
               ${flags.length ? `<div class="notice-bar is-alert">Triggered Thresholds: ${escapeHtml(flags.join(" · "))}</div>` : ""}
               <p style="font-size:0.94rem;">${escapeHtml(v.mood_notes || "Routine visit completed.")}</p>
               ${v.resolution_notes ? `<div class="notice-bar is-ok">RN Resolution: ${escapeHtml(v.resolution_notes)}</div>` : ""}
-              ${v.photo_path ? `<div><button type="button" class="btn btn-outline-terai" data-view-photo="${escapeHtml(v.photo_path)}" data-photo-cap="${escapeHtml(beneficiary.full_name)} · ${escapeHtml(ts)}" style="min-height:40px; padding:0.35rem 0.9rem; font-size:0.84rem;">View Signed Visit Photo</button></div>` : ""}
+              ${v.photo_path ? `<div><button type="button" class="btn btn-outline-terai" data-view-photo="${escapeHtml(v.photo_path)}" data-photo-cap="${escapeHtml(beneficiary.full_name)} · ${escapeHtml(ts)}" style="min-height:48px; padding:0.35rem 0.9rem; font-size:0.84rem;">View Signed Visit Photo</button></div>` : ""}
             </article>
           `;
         }).join("")
@@ -323,8 +296,8 @@ async function renderFamilyWorkspace(mount) {
           <h3>Latest Post-Visit WhatsApp / Email Summary</h3>
           <pre class="pre-summary" id="fam-summary-pre">${escapeHtml(summary.whatsapp || "Awaiting first visit.")}</pre>
           <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-            <button type="button" class="btn btn-marigold" id="copy-fam-wa" style="min-height:42px; padding:0.4rem 0.9rem; font-size:0.85rem;">Copy WhatsApp Summary</button>
-            <button type="button" class="btn btn-outline-terai" id="copy-fam-em" style="min-height:42px; padding:0.4rem 0.9rem; font-size:0.85rem;">Copy Email Summary</button>
+            <button type="button" class="btn btn-marigold" id="copy-fam-wa" style="min-height:48px; padding:0.4rem 0.9rem; font-size:0.85rem;">Copy WhatsApp Summary</button>
+            <button type="button" class="btn btn-outline-terai" id="copy-fam-em" style="min-height:48px; padding:0.4rem 0.9rem; font-size:0.85rem;">Copy Email Summary</button>
           </div>
         </article>
       </div>
@@ -385,8 +358,9 @@ async function renderCaregiverWorkspace(mount) {
   const regKey = lang === "en" ? "en" : currentRegister;
   const labels = VITALS_LABELS[regKey] || VITALS_LABELS.code_mixed;
 
+  const outboxKey = getOutboxKey(visitor?.id);
   const outbox = (() => {
-    try { return JSON.parse(localStorage.getItem(OUTBOX_KEY) || "[]"); } catch { return []; }
+    try { return JSON.parse(localStorage.getItem(outboxKey) || "[]"); } catch { return []; }
   })();
 
   mount.innerHTML = `
@@ -404,7 +378,7 @@ async function renderCaregiverWorkspace(mount) {
         </div>
       </div>
 
-      ${outbox.length ? `<div class="notice-bar is-warn" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;"><span>${outbox.length} offline check-in(s) saved locally.</span><button type="button" id="cg-sync-btn" class="btn btn-terai" style="min-height:40px; padding:0.35rem 0.9rem; font-size:0.84rem;">Sync Offline Queue</button></div>` : ""}
+      ${outbox.length ? `<div class="notice-bar is-warn" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;"><span>${outbox.length} offline check-in(s) saved locally.</span><button type="button" id="cg-sync-btn" class="btn btn-terai" style="min-height:48px; padding:0.35rem 0.9rem; font-size:0.84rem;">Sync Offline Queue</button></div>` : ""}
 
       <form id="cg-visit-form" style="display:grid; gap:1rem;">
         <div class="field">
@@ -573,24 +547,29 @@ async function renderCaregiverWorkspace(mount) {
   });
 
   document.getElementById("cg-draft-btn").onclick = () => {
-    const q = (() => { try { return JSON.parse(localStorage.getItem(OUTBOX_KEY) || "[]"); } catch { return []; } })();
+    const q = (() => { try { return JSON.parse(localStorage.getItem(outboxKey) || "[]"); } catch { return []; } })();
     q.push({ ...buildPayload(), queuedAt: new Date().toISOString() });
-    localStorage.setItem(OUTBOX_KEY, JSON.stringify(q));
+    localStorage.setItem(outboxKey, JSON.stringify(q));
     renderCaregiverWorkspace(mount);
   };
 
   const syncBtn = document.getElementById("cg-sync-btn");
   if (syncBtn) {
     syncBtn.onclick = async () => {
-      const q = JSON.parse(localStorage.getItem(OUTBOX_KEY) || "[]");
+      const q = JSON.parse(localStorage.getItem(outboxKey) || "[]");
       const rem = [];
+      let lastErr = null;
       for (const item of q) {
         const { queuedAt, ...row } = item;
         const { error } = await client.from("visits").insert(row);
-        if (error) rem.push(item);
+        if (error) { rem.push(item); lastErr = error.message; }
       }
-      localStorage.setItem(OUTBOX_KEY, JSON.stringify(rem));
-      renderCaregiverWorkspace(mount);
+      localStorage.setItem(outboxKey, JSON.stringify(rem));
+      await renderCaregiverWorkspace(mount);
+      if (lastErr) {
+        const fb = document.getElementById("cg-feedback");
+        if (fb) { fb.hidden = false; fb.className = "notice-bar is-alert"; fb.textContent = "Some offline visits could not sync: " + lastErr; }
+      }
     };
   }
 
@@ -609,8 +588,9 @@ async function renderCaregiverWorkspace(mount) {
 
       if (compressedBlob) {
         const storagePath = `${payload.beneficiary_id}/${visitId}.jpg`;
-        const { error: upErr } = await client.storage.from("visit-photos").upload(storagePath, compressedBlob, { contentType: "image/jpeg", upsert: true });
-        if (!upErr) photoPath = storagePath;
+        const { error: upErr } = await client.storage.from("visit-photos").upload(storagePath, compressedBlob, { contentType: "image/jpeg", upsert: false });
+        if (upErr) throw new Error("Photo upload failed: " + upErr.message);
+        photoPath = storagePath;
       }
 
       const { data: inserted, error } = await client.from("visits").insert({ id: visitId, ...payload, photo_path: photoPath }).select("*").single();
@@ -656,7 +636,7 @@ async function renderSupervisorWorkspace(mount) {
     <article class="card-petal card-light">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
         <h3>Escalated Visits Queue</h3>
-        <button type="button" id="sup-refresh-btn" class="btn btn-outline-terai" style="min-height:40px; padding:0.35rem 0.9rem; font-size:0.84rem;">Refresh Queue</button>
+        <button type="button" id="sup-refresh-btn" class="btn btn-outline-terai" style="min-height:48px; padding:0.35rem 0.9rem; font-size:0.84rem;">Refresh Queue</button>
       </div>
       <div style="display:grid; gap:0.9rem;">
         ${rows.map((r) => {
@@ -680,7 +660,7 @@ async function renderSupervisorWorkspace(mount) {
                 ? `<div class="notice-bar is-ok">RN Resolution: ${escapeHtml(r.resolution_notes || "")}</div>`
                 : `<form class="sup-resolve-form" data-visit-id="${r.id}" style="display:grid; gap:0.55rem;">
                      <input class="input" type="text" required minlength="5" placeholder="Enter RN escalation call / clinical resolution note (min 5 chars)...">
-                     <button type="submit" class="btn btn-marigold" style="min-height:44px; width:fit-content;">Resolve Flag via RPC</button>
+                     <button type="submit" class="btn btn-marigold" style="min-height:48px; width:fit-content;">Resolve Flag via RPC</button>
                    </form>`}
             </div>
           `;
@@ -766,13 +746,13 @@ async function renderAdminWorkspace(mount) {
                 <td data-label="Parent"><strong>${escapeHtml(b.full_name)}</strong><br><span class="small">Ward ${b.bharatpur_ward} · ${escapeHtml(b.tole_address)}</span></td>
                 <td data-label="Family">${escapeHtml(b.families?.full_name || "-")}<br><span class="small">${escapeHtml(b.families?.corridor_country || "")}</span></td>
                 <td data-label="Caregiver">
-                  <select class="select admin-assign-select" data-ben-id="${b.id}" style="min-height:42px; font-size:0.86rem;">
+                  <select class="select admin-assign-select" data-ben-id="${b.id}" style="min-height:48px; font-size:0.86rem;">
                     ${visitors.map((v) => `<option value="${v.id}" ${v.id === b.assigned_visitor_id ? "selected" : ""}>${escapeHtml(v.full_name)} (${escapeHtml(v.licensing_council)})</option>`).join("")}
                   </select>
                 </td>
                 <td data-label="Consent">
                   <button type="button" class="btn ${b.parent_consent_verified ? "btn-terai" : "btn-marigold"} admin-consent-btn"
-                    data-ben-id="${b.id}" data-verified="${b.parent_consent_verified}" style="min-height:42px; padding:0.35rem 0.85rem; font-size:0.82rem;">
+                    data-ben-id="${b.id}" data-verified="${b.parent_consent_verified}" style="min-height:48px; padding:0.35rem 0.85rem; font-size:0.82rem;">
                     ${b.parent_consent_verified ? "Verified (Revoke)" : "Verify Signed Consent"}
                   </button>
                 </td>
@@ -795,7 +775,7 @@ async function renderAdminWorkspace(mount) {
                   <td data-label="Contact"><strong>${escapeHtml(q.full_name)}</strong><br><span class="mono small">${escapeHtml(q.phone)}</span>${q.email ? "<br><span class='small'>" + escapeHtml(q.email) + "</span>" : ""}</td>
                   <td data-label="Ward/Tier">Ward ${escapeHtml(q.bharatpur_ward)} · ${escapeHtml(q.preferred_tier)}</td>
                   <td data-label="Status">
-                    <select class="select admin-inq-status" data-id="${q.id}" style="min-height:40px; font-size:0.84rem;">
+                    <select class="select admin-inq-status" data-id="${q.id}" style="min-height:48px; font-size:0.84rem;">
                       ${["new", "contacted", "onboarded", "waitlist", "archived"].map((st) => `<option value="${st}" ${q.status === st ? "selected" : ""}>${st}</option>`).join("")}
                     </select>
                   </td>
@@ -817,7 +797,7 @@ async function renderAdminWorkspace(mount) {
                   <td data-label="Applicant"><strong>${escapeHtml(a.full_name)}</strong><br><span class="mono small">${escapeHtml(a.licensing_council)} ${escapeHtml(a.council_registration_number)} · ${escapeHtml(a.phone)}</span></td>
                   <td data-label="Ward/Shift">Ward ${a.preferred_ward} · ${escapeHtml(a.preferred_shift)}</td>
                   <td data-label="Verification">
-                    <select class="select admin-app-status" data-id="${a.id}" style="min-height:40px; font-size:0.84rem;">
+                    <select class="select admin-app-status" data-id="${a.id}" style="min-height:48px; font-size:0.84rem;">
                       ${["pending_verification", "verified", "hired", "rejected"].map((st) => `<option value="${st}" ${a.status === st ? "selected" : ""}>${st}</option>`).join("")}
                     </select>
                   </td>
@@ -898,6 +878,9 @@ async function initPortal() {
 
   document.getElementById("signout-btn").addEventListener("click", async () => {
     await client.auth.signOut({ scope: "local" }).catch(() => {});
+    try { localStorage.removeItem(OUTBOX_KEY); } catch {}
+    const ws = document.getElementById("portal-workspace");
+    if (ws) ws.innerHTML = "";
     actor = { role: "unauthenticated", user: null };
     renderLoginWindow();
   });

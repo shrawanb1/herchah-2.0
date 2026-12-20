@@ -3,68 +3,11 @@
 
 export const SUPABASE_URL = "https://lokseszoofjnprvrbrgn.supabase.co";
 export const SUPABASE_KEY = "sb_publishable_Wh-IIoDwqH5EUvZPwcrZaQ_lyyjytNm";
+export const PUBLIC_SUBMIT_URL = `${SUPABASE_URL}/functions/v1/public-submit`;
 
 export const CLINICAL_BOUNDARY_NOTICE =
   "Monitoring-and-escalation boundary only: zero AI risk scores, zero diagnoses, zero prescriptions. Thresholds pending RN advisor sign-off.";
 
-export const DEMO_ACCOUNTS = {
-  family: [
-    {
-      email: "family1@herchah.org",
-      password: "Herchah@2026",
-      label: "Prakash Adhikari",
-      meta: "Australia · Core Tier · Parent Consent Verified"
-    },
-    {
-      email: "family2@herchah.org",
-      password: "Herchah@2026",
-      label: "Ramesh Thapa",
-      meta: "UAE · Gulf Tier · Consent Locked + Flagged Visit"
-    }
-  ],
-  visitor: [
-    {
-      email: "caregiver1@herchah.org",
-      password: "Herchah@2026",
-      label: "Sita Adhikari",
-      meta: "Staff Nurse · NNC-45821 · Ward 10 Route"
-    },
-    {
-      email: "caregiver2@herchah.org",
-      password: "Herchah@2026",
-      label: "Bikash Subedi",
-      meta: "HA · NHPC-19304 · Ward 4 Route"
-    }
-  ],
-  supervisor: [
-    {
-      email: "supervisor1@herchah.org",
-      password: "Herchah@2026",
-      label: "RN Sunita Koirala",
-      meta: "Senior RN Clinical Lead · NNC-11204"
-    },
-    {
-      email: "supervisor2@herchah.org",
-      password: "Herchah@2026",
-      label: "RN Dipak Regmi",
-      meta: "Escalation Supervisor · NNC-14892"
-    }
-  ],
-  admin: [
-    {
-      email: "admin1@herchah.org",
-      password: "Herchah@2026",
-      label: "Bikram Thapa",
-      meta: "Bharatpur Operations Director"
-    },
-    {
-      email: "admin2@herchah.org",
-      password: "Herchah@2026",
-      label: "Prativa Shrestha",
-      meta: "Compliance & Finance Admin"
-    }
-  ]
-};
 
 let clientInstance = null;
 
@@ -228,5 +171,6 @@ export function escapeHtml(str) {
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }

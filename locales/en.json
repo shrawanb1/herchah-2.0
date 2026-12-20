@@ -191,7 +191,8 @@
     "tierGeneral": "General Question / Help Choosing",
     "errRequired": "Please fill out this required field.",
     "errPhone": "Please enter a valid phone or WhatsApp number (at least 7 digits).",
-    "errEmail": "Please enter a valid email address, or leave this field blank."
+    "errEmail": "Please enter a valid email address, or leave this field blank.",
+    "submitFailed": "Could not submit request right now. Please check your details and try again."
   },
   "applyPage": {
     "eyebrow": "Part-Time Healthcare Roles · Bharatpur Wards 1–12",
@@ -255,7 +256,8 @@
     "processTitle": "Simple 3-Step Verification Process",
     "processStep1": "1. Submit Form (2 mins): Share your Bharatpur ward, qualification & council number.",
     "processStep2": "2. NNC / NHPC Verification (Within 48 hrs): Our Senior Nurse Lead confirms your council ID.",
-    "processStep3": "3. Neighborhood Pairing: Get matched with elders in Wards 1–12 close to your home."
+    "processStep3": "3. Neighborhood Pairing: Get matched with elders in Wards 1–12 close to your home.",
+    "submitFailed": "Could not submit application right now. Please verify all fields and try again."
   },
   "footer": {
     "brandDesc": "Trusted doorstep eldercare monitoring in Bharatpur Core Wards 1–12 for Nepali families living across Australia, the UK, the US, and the Gulf.",
@@ -277,9 +279,6 @@
     "emailLabel": "Account Email",
     "passwordLabel": "Password",
     "signInBtn": "Sign In to {portal}",
-    "demoHeading": "Quick Demo Login (2 Test Users Available):",
-    "demoOneTap": "Use Demo",
-    "demoPasswordHint": "Password for all demo accounts: Herchah@2026",
     "roles": {
       "family": {
         "tab": "Children / Family",

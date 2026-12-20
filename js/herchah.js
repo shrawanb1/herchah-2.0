@@ -1,13 +1,5 @@
+import { SUPABASE_KEY, PUBLIC_SUBMIT_URL } from "./supabase-client.js";
 
-function getPublicSupabase() {
-  if (window.supabase && typeof window.supabase.createClient === "function") {
-    return window.supabase.createClient(
-      "https://lokseszoofjnprvrbrgn.supabase.co",
-      "sb_publishable_Wh-IIoDwqH5EUvZPwcrZaQ_lyyjytNm"
-    );
-  }
-  return null;
-}
 // Herchah Pure ES6+ Client Engine — Bilingual, Offline-Resilient & Accessible
 
 const STORAGE_LANG_KEY = "herchah_lang_v2";
@@ -386,6 +378,7 @@ function initInquiryDialog() {
         tierSelect.value = btn.dataset.openInquiry;
       }
       clearErrors();
+      setFieldError(null, "err-inq-submit", "");
       form.hidden = false;
       successBox.hidden = true;
       if (typeof dialog.showModal === "function") dialog.showModal();
@@ -423,19 +416,33 @@ function initInquiryDialog() {
       return;
     }
 
+    const dict = dictCache[currentLang];
+    const submitBtn = form.querySelector('button[type="submit"]');
+    setFieldError(null, "err-inq-submit", "");
+    if (submitBtn) submitBtn.disabled = true;
     try {
-      const sb = getPublicSupabase();
-      if (sb) {
-        await sb.from("pilot_inquiries").insert({
+      const res = await fetch(PUBLIC_SUBMIT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "apikey": SUPABASE_KEY },
+        body: JSON.stringify({
+          kind: "inquiry",
           full_name: nameEl.value.trim(),
           phone: phoneEl.value.trim(),
           email: emailEl.value.trim() || null,
           bharatpur_ward: String(wardEl.value),
           preferred_tier: document.getElementById("inq-tier")?.value || "general"
-        });
+        })
+      });
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.error || dict?.inquiryModal?.submitFailed || "Could not submit request. Please check your details and try again.");
       }
-    } catch {}
-    const dict = dictCache[currentLang];
+    } catch (err) {
+      setFieldError(null, "err-inq-submit", err.message || dict?.inquiryModal?.submitFailed || "Could not submit request.");
+      if (submitBtn) submitBtn.disabled = false;
+      return;
+    }
+    if (submitBtn) submitBtn.disabled = false;
     const msgEl = document.getElementById("inquiry-success-body");
     if (msgEl && dict?.inquiryModal) {
       msgEl.textContent = interpolate(dict.inquiryModal.successBody, {
@@ -607,7 +614,7 @@ function initApplyForm() {
       form.reset();
       try { localStorage.removeItem(STORAGE_DRAFT_KEY); } catch {}
       if (draftBanner) draftBanner.hidden = true;
-      ["err-cv-name", "err-cv-phone", "err-cv-ward", "err-cv-qual", "err-cv-council", "err-cv-reg", "err-cv-scope"]
+      ["err-cv-name", "err-cv-phone", "err-cv-ward", "err-cv-qual", "err-cv-council", "err-cv-reg", "err-cv-scope", "err-cv-submit"]
         .forEach((id) => setFieldError(null, id, ""));
     });
   }
@@ -634,10 +641,16 @@ function initApplyForm() {
       return;
     }
 
+    const dict = dictCache[currentLang]?.applyPage;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    setFieldError(null, "err-cv-submit", "");
+    if (submitBtn) submitBtn.disabled = true;
     try {
-      const sb = getPublicSupabase();
-      if (sb) {
-        await sb.from("care_visitor_applications").insert({
+      const res = await fetch(PUBLIC_SUBMIT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "apikey": SUPABASE_KEY },
+        body: JSON.stringify({
+          kind: "application",
           full_name: fullNameEl.value.trim(),
           phone: phoneEl.value.trim(),
           preferred_ward: Number(wardEl.value),
@@ -645,10 +658,18 @@ function initApplyForm() {
           licensing_council: getSelectedCouncil(),
           council_registration_number: regEl.value.trim(),
           preferred_shift: shiftEl.value || "morning"
-        });
+        })
+      });
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.error || dict?.submitFailed || "Could not submit application. Please verify all fields and try again.");
       }
-    } catch {}
-    const dict = dictCache[currentLang]?.applyPage;
+    } catch (err) {
+      setFieldError(null, "err-cv-submit", err.message || dict?.submitFailed || "Could not submit application.");
+      if (submitBtn) submitBtn.disabled = false;
+      return;
+    }
+    if (submitBtn) submitBtn.disabled = false;
     const msgEl = document.getElementById("apply-success-body");
     if (msgEl && dict) {
       msgEl.textContent = interpolate(dict.successBody, {
