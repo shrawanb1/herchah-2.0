@@ -93,8 +93,10 @@ function renderLoginWindow() {
   if (matchedActiveWorkspace) {
     if (actor.role === "family") {
       document.body.dataset.familyApp = "true";
+      document.title = "Herchah 2.0 Family App";
     } else {
       delete document.body.dataset.familyApp;
+  document.title = PORTAL_DEFAULT_TITLE;
     }
     loginCard.hidden = true;
     workspace.hidden = false;
@@ -103,6 +105,7 @@ function renderLoginWindow() {
   }
 
   delete document.body.dataset.familyApp;
+  document.title = PORTAL_DEFAULT_TITLE;
   loginCard.hidden = false;
   workspace.hidden = true;
   const sampleChip = document.getElementById("family-sample-chip");
@@ -209,6 +212,7 @@ async function performSignOut() {
   await client.auth.signOut({ scope: "local" }).catch(() => {});
   try { localStorage.removeItem(OUTBOX_KEY); } catch {}
   delete document.body.dataset.familyApp;
+  document.title = PORTAL_DEFAULT_TITLE;
   familyViewState = { tab: "family", subView: "dashboard", selectedParentId: null, visitFilter: "all" };
   const ws = document.getElementById("portal-workspace");
   if (ws) ws.innerHTML = "";
