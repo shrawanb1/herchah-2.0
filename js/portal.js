@@ -427,9 +427,8 @@ async function renderFamilyWorkspace(mount) {
   const subHeaderMount = document.getElementById("fam-sub-header-mount");
   const screenBodyMount = document.getElementById("fam-screen-body");
   const bottomNavEl = mount.querySelector(".family-bottom-nav");
-  const TAB_ORDER = { family: 0, care: 1, profile: 2 };
 
-  const renderScreen = (glideDir = "none") => {
+  const renderScreen = () => {
     const t = getFamilyLabels();
     const lang = getLang();
     const beneficiary = parents.find((p) => p.id === familyViewState.selectedParentId) || parents[0];
@@ -642,29 +641,18 @@ async function renderFamilyWorkspace(mount) {
         </div>`;
     }
 
-    screenBodyMount.classList.remove("is-glide-left", "is-glide-right", "is-glide-fade");
     screenBodyMount.innerHTML = bodyHtml;
-    if (glideDir === "right") {
-      void screenBodyMount.offsetWidth;
-      screenBodyMount.classList.add("is-glide-right");
-    } else if (glideDir === "left") {
-      void screenBodyMount.offsetWidth;
-      screenBodyMount.classList.add("is-glide-left");
-    } else if (glideDir === "fade") {
-      void screenBodyMount.offsetWidth;
-      screenBodyMount.classList.add("is-glide-fade");
-    }
 
     const parentSel = document.getElementById("fam-parent-select");
-    if (parentSel) parentSel.addEventListener("change", () => { familyViewState.selectedParentId = parentSel.value; familyViewState.visitFilter = "all"; renderScreen("fade"); });
+    if (parentSel) parentSel.addEventListener("change", () => { familyViewState.selectedParentId = parentSel.value; familyViewState.visitFilter = "all"; renderScreen(); });
 
     const seeAllBtn = document.getElementById("fam-see-all-btn");
-    if (seeAllBtn) seeAllBtn.addEventListener("click", () => { familyViewState.tab = "family"; familyViewState.subView = "all_visits"; renderScreen("right"); window.scrollTo({ top: 0, behavior: "smooth" }); });
+    if (seeAllBtn) seeAllBtn.addEventListener("click", () => { familyViewState.tab = "family"; familyViewState.subView = "all_visits"; renderScreen(); window.scrollTo({ top: 0, behavior: "smooth" }); });
 
     const backBtn = document.getElementById("fam-back-btn");
-    if (backBtn) backBtn.addEventListener("click", () => { familyViewState.subView = "dashboard"; renderScreen("left"); window.scrollTo({ top: 0, behavior: "smooth" }); });
+    if (backBtn) backBtn.addEventListener("click", () => { familyViewState.subView = "dashboard"; renderScreen(); window.scrollTo({ top: 0, behavior: "smooth" }); });
 
-    screenBodyMount.querySelectorAll("[data-visit-filter]").forEach((btn) => btn.addEventListener("click", () => { familyViewState.visitFilter = btn.dataset.visitFilter; renderScreen("fade"); }));
+    screenBodyMount.querySelectorAll("[data-visit-filter]").forEach((btn) => btn.addEventListener("click", () => { familyViewState.visitFilter = btn.dataset.visitFilter; renderScreen(); }));
 
     screenBodyMount.querySelectorAll("[data-photo-thumb]").forEach(async (imgEl) => {
       try {
@@ -704,13 +692,13 @@ async function renderFamilyWorkspace(mount) {
       void btn.offsetWidth;
       btn.classList.add("is-wave-rippling");
       setTimeout(() => btn.classList.remove("is-wave-rippling"), 480);
-      renderScreen(dir);
+      renderScreen();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }));
   }
 
-  familyLangRefreshFn = () => renderScreen("fade");
-  renderScreen("none");
+  familyLangRefreshFn = () => renderScreen();
+  renderScreen();
 }
 
 async function renderCaregiverWorkspace(mount) {
