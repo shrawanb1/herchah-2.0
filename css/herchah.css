@@ -2296,3 +2296,16 @@ body[data-family-app="true"] .badge-pill {
   flex-shrink: 0;
   border: 1px solid var(--color-border);
 }
+
+/* Hide right-side & horizontal scrollbar chrome while keeping touch/wheel scrolling active */
+html, body, .portal-tabs-bar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.portal-tabs-bar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
