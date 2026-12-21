@@ -41,6 +41,7 @@ let localeDict = null;
 let currentRegister = "code_mixed";
 const PORTAL_DEFAULT_TITLE = "Herchah 2.0 — Portal Logins (Family, Caregiver, Nursing Supervisor & Admin)";
 let familyViewState = { tab: "family", subView: "dashboard", selectedParentId: null, visitFilter: "all" };
+let familyLangRefreshFn = null;
 
 function getRequestedRoleFromUrl() {
   const r = new URLSearchParams(window.location.search).get("role");
@@ -96,6 +97,7 @@ function renderLoginWindow() {
       document.title = "Herchah 2.0 Family App";
     } else {
       delete document.body.dataset.familyApp;
+  familyLangRefreshFn = null;
   document.title = PORTAL_DEFAULT_TITLE;
     }
     loginCard.hidden = true;
@@ -105,6 +107,7 @@ function renderLoginWindow() {
   }
 
   delete document.body.dataset.familyApp;
+  familyLangRefreshFn = null;
   document.title = PORTAL_DEFAULT_TITLE;
   loginCard.hidden = false;
   workspace.hidden = true;
@@ -212,6 +215,7 @@ async function performSignOut() {
   await client.auth.signOut({ scope: "local" }).catch(() => {});
   try { localStorage.removeItem(OUTBOX_KEY); } catch {}
   delete document.body.dataset.familyApp;
+  familyLangRefreshFn = null;
   document.title = PORTAL_DEFAULT_TITLE;
   familyViewState = { tab: "family", subView: "dashboard", selectedParentId: null, visitFilter: "all" };
   const ws = document.getElementById("portal-workspace");
@@ -404,16 +408,28 @@ async function renderFamilyWorkspace(mount) {
       { id: "profile", label: t.navProfile, svg: `<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>` }
     ];
     return `
-      <nav class="family-bottom-nav" aria-label="Herchah Family Navigation">
+      <nav class="family-bottom-nav" data-active-tab="${escapeHtml(activeTab)}" aria-label="Herchah Family Navigation">
         ${navItems.map((it) => `
           <button type="button" class="family-nav-item" data-family-nav="${it.id}" aria-current="${activeTab === it.id ? "page" : "false"}">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${it.svg}</svg>
-            <span>${escapeHtml(it.label)}</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${it.svg}</svg>
+            <span class="family-nav-label">${escapeHtml(it.label)}</span>
           </button>`).join("")}
       </nav>`;
   };
 
-  const renderScreen = () => {
+  mount.innerHTML = `
+    <div class="family-app-shell">
+      <div id="fam-sub-header-mount"></div>
+      <div id="fam-screen-body" class="family-screen-body"></div>
+      ${renderBottomNav(familyViewState.tab, getFamilyLabels())}
+    </div>`;
+
+  const subHeaderMount = document.getElementById("fam-sub-header-mount");
+  const screenBodyMount = document.getElementById("fam-screen-body");
+  const bottomNavEl = mount.querySelector(".family-bottom-nav");
+  const TAB_ORDER = { family: 0, care: 1, profile: 2 };
+
+  const renderScreen = (glideDir = "none") => {
     const t = getFamilyLabels();
     const lang = getLang();
     const beneficiary = parents.find((p) => p.id === familyViewState.selectedParentId) || parents[0];
@@ -423,8 +439,20 @@ async function renderFamilyWorkspace(mount) {
     const latest = visits[0] || null;
     const plainSummary = generatePlainFamilySummary(latest, beneficiary, visitor, lang);
 
+    // Sync persistent bottom nav labels & active tab state without rebuilding DOM
+    if (bottomNavEl) {
+      bottomNavEl.dataset.activeTab = familyViewState.tab;
+      const labelMap = { family: t.navFamily, care: t.navCare, profile: t.navProfile };
+      bottomNavEl.querySelectorAll("[data-family-nav]").forEach((btn) => {
+        const id = btn.dataset.familyNav;
+        btn.setAttribute("aria-current", familyViewState.tab === id ? "page" : "false");
+        const lbl = btn.querySelector(".family-nav-label");
+        if (lbl && labelMap[id]) lbl.textContent = labelMap[id];
+      });
+    }
+
     const isAllVisits = familyViewState.tab === "family" && familyViewState.subView === "all_visits";
-    const subHeaderHtml = isAllVisits
+    subHeaderMount.innerHTML = isAllVisits
       ? `<div class="family-sub-header is-subpage"><button type="button" id="fam-back-btn" class="fam-back-btn">${escapeHtml(t.back)}</button><span class="family-sub-title">${escapeHtml(t.allVisitsPrefix)} — ${escapeHtml(cleanParentName)}</span></div>`
       : `<div class="family-sub-header"><span class="family-sub-name">${escapeHtml(family?.full_name || actor.user?.email || "Family Subscriber")}</span></div>`;
 
@@ -479,7 +507,7 @@ async function renderFamilyWorkspace(mount) {
             <h3>${escapeHtml(t.historyTitle)}</h3>
             <button type="button" id="fam-see-all-btn" class="fam-see-all-btn">${escapeHtml(t.seeAll)}</button>
           </div>
-          <div style="display:grid; gap:0.9rem;">
+          <div style="display:grid; gap:0.7rem;">
             ${recentPreview.length ? recentPreview.map((v) => buildFamilyVisitCard(v, beneficiary, visitor)).join("") : `<div class="notice-bar is-warn">No home visits logged yet for this parent.</div>`}
           </div>
         </article>`;
@@ -494,7 +522,7 @@ async function renderFamilyWorkspace(mount) {
           <button type="button" class="fam-filter-pill" data-visit-filter="steady" aria-pressed="${familyViewState.visitFilter === "steady"}">&#10003; ${escapeHtml(t.filterSteady)} (${steadyVisits.length})</button>
           <button type="button" class="fam-filter-pill" data-visit-filter="flagged" aria-pressed="${familyViewState.visitFilter === "flagged"}">&#9888; ${escapeHtml(t.filterFlagged)} (${flaggedVisits.length})</button>
         </div>
-        <div style="display:grid; gap:0.95rem;">
+        <div style="display:grid; gap:0.75rem;">
           ${shownVisits.length ? shownVisits.map((v) => buildFamilyVisitCard(v, beneficiary, visitor)).join("") : `<div class="card-petal card-light"><p>No visits match this filter for ${escapeHtml(cleanParentName)}.</p></div>`}
         </div>`;
     } else if (familyViewState.tab === "care") {
@@ -516,8 +544,8 @@ async function renderFamilyWorkspace(mount) {
           </div>
           <div class="fam-caregiver-feature">
             <div class="fam-avatar-circle" aria-hidden="true">${escapeHtml(getInitials(visitor?.full_name || "AG"))}</div>
-            <div style="display:grid; gap:0.2rem;">
-              <strong style="font-size:1.05rem;">${escapeHtml(visitor ? visitor.full_name : "Pending Caregiver Assignment")}</strong>
+            <div style="display:grid; gap:0.15rem;">
+              <strong style="font-size:1rem;">${escapeHtml(visitor ? visitor.full_name : "Pending Caregiver Assignment")}</strong>
               <span class="fam-muted-line">${escapeHtml(visitor ? visitor.clinical_cadre : "NNC / NHPC Verified")} · Ward ${beneficiary.bharatpur_ward} Route</span>
               ${visitor ? `<span class="badge-pill is-green" style="width:fit-content;">&#10003; ${escapeHtml(visitor.licensing_council)} Reg: ${escapeHtml(visitor.council_registration_number)}</span>` : ""}
             </div>
@@ -549,8 +577,8 @@ async function renderFamilyWorkspace(mount) {
           </div>
           <div class="fam-caregiver-feature">
             <div class="fam-avatar-circle" aria-hidden="true">${escapeHtml(getInitials(family?.full_name || "PA"))}</div>
-            <div style="display:grid; gap:0.2rem;">
-              <strong style="font-size:1.08rem;">${escapeHtml(family?.full_name || actor.user?.email)}</strong>
+            <div style="display:grid; gap:0.15rem;">
+              <strong style="font-size:1.02rem;">${escapeHtml(family?.full_name || actor.user?.email)}</strong>
               <span class="mono fam-muted-line">${escapeHtml(family?.email || actor.user?.email || "")}</span>
               <span class="mono fam-muted-line">${escapeHtml(family?.phone || "-")}</span>
             </div>
@@ -562,7 +590,7 @@ async function renderFamilyWorkspace(mount) {
         </article>
         <article class="card-petal card-light">
           <h3>${escapeHtml(t.enrolledParents)} (${parents.length})</h3>
-          <div style="display:grid; gap:0.75rem;">
+          <div style="display:grid; gap:0.55rem;">
             ${parents.map((pr) => {
               const prVisitor = credMap.get(pr.id);
               return `
@@ -594,15 +622,15 @@ async function renderFamilyWorkspace(mount) {
             <div class="metric-tile"><span class="vital-label">Renewal Status</span><div class="metric-val">${sub?.auto_renew !== false ? "Auto-Renewal Active" : "Manual Invoice"}</div></div>
             <div class="metric-tile"><span class="vital-label">Protocol ID</span><div class="mono metric-val">${escapeHtml(sub?.protocol_id || "HCH-SUB-2026")}</div></div>
           </div>
-          <div style="display:grid; gap:0.65rem;">
-            <strong style="font-size:0.95rem;">${escapeHtml(t.recentInvoices)}</strong>
+          <div style="display:grid; gap:0.5rem;">
+            <strong style="font-size:0.9rem;">${escapeHtml(t.recentInvoices)}</strong>
             ${invoices.length
               ? invoices.map((inv, idx) => `
                   <div class="fam-invoice-row">
                     <div><strong class="mono">${escapeHtml(inv.date)}</strong><div class="mono fam-muted-line">${escapeHtml(inv.receipt_id || "INV")} · $${escapeHtml(inv.amount_usd)} ${escapeHtml(sub?.currency || "USD")}</div></div>
-                    <div style="display:flex; align-items:center; gap:0.5rem;">
+                    <div style="display:flex; align-items:center; gap:0.45rem;">
                       <span class="badge-pill is-green">&#10003; ${escapeHtml(inv.status || "Paid")}</span>
-                      <button type="button" class="btn btn-outline-terai fam-receipt-btn" data-receipt-idx="${idx}" style="min-height:48px; padding:0.4rem 0.8rem; font-size:0.82rem;">View Receipt</button>
+                      <button type="button" class="btn btn-outline-terai fam-receipt-btn" data-receipt-idx="${idx}" style="min-height:48px; padding:0.35rem 0.75rem; font-size:0.8rem;">View Receipt</button>
                     </div>
                   </div>`).join("")
               : `<p class="fam-muted-line">No invoices recorded yet.</p>`}
@@ -614,39 +642,44 @@ async function renderFamilyWorkspace(mount) {
         </div>`;
     }
 
-    mount.innerHTML = `<div class="family-app-shell">${subHeaderHtml}<div class="family-screen-body">${bodyHtml}</div>${renderBottomNav(familyViewState.tab, t)}</div>`;
+    screenBodyMount.classList.remove("is-glide-left", "is-glide-right", "is-glide-fade");
+    screenBodyMount.innerHTML = bodyHtml;
+    if (glideDir === "right") {
+      void screenBodyMount.offsetWidth;
+      screenBodyMount.classList.add("is-glide-right");
+    } else if (glideDir === "left") {
+      void screenBodyMount.offsetWidth;
+      screenBodyMount.classList.add("is-glide-left");
+    } else if (glideDir === "fade") {
+      void screenBodyMount.offsetWidth;
+      screenBodyMount.classList.add("is-glide-fade");
+    }
 
     const parentSel = document.getElementById("fam-parent-select");
-    if (parentSel) parentSel.addEventListener("change", () => { familyViewState.selectedParentId = parentSel.value; familyViewState.visitFilter = "all"; renderScreen(); });
+    if (parentSel) parentSel.addEventListener("change", () => { familyViewState.selectedParentId = parentSel.value; familyViewState.visitFilter = "all"; renderScreen("fade"); });
 
     const seeAllBtn = document.getElementById("fam-see-all-btn");
-    if (seeAllBtn) seeAllBtn.addEventListener("click", () => { familyViewState.tab = "family"; familyViewState.subView = "all_visits"; renderScreen(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+    if (seeAllBtn) seeAllBtn.addEventListener("click", () => { familyViewState.tab = "family"; familyViewState.subView = "all_visits"; renderScreen("right"); window.scrollTo({ top: 0, behavior: "smooth" }); });
 
     const backBtn = document.getElementById("fam-back-btn");
-    if (backBtn) backBtn.addEventListener("click", () => { familyViewState.subView = "dashboard"; renderScreen(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+    if (backBtn) backBtn.addEventListener("click", () => { familyViewState.subView = "dashboard"; renderScreen("left"); window.scrollTo({ top: 0, behavior: "smooth" }); });
 
-    mount.querySelectorAll("[data-visit-filter]").forEach((btn) => btn.addEventListener("click", () => { familyViewState.visitFilter = btn.dataset.visitFilter; renderScreen(); }));
-    mount.querySelectorAll("[data-family-nav]").forEach((btn) => btn.addEventListener("click", () => {
-      familyViewState.tab = btn.dataset.familyNav;
-      if (familyViewState.tab === "family") familyViewState.subView = "dashboard";
-      renderScreen();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }));
+    screenBodyMount.querySelectorAll("[data-visit-filter]").forEach((btn) => btn.addEventListener("click", () => { familyViewState.visitFilter = btn.dataset.visitFilter; renderScreen("fade"); }));
 
-    mount.querySelectorAll("[data-photo-thumb]").forEach(async (imgEl) => {
+    screenBodyMount.querySelectorAll("[data-photo-thumb]").forEach(async (imgEl) => {
       try {
         const { data } = await client.storage.from("visit-photos").createSignedUrl(imgEl.dataset.photoThumb, 300);
         if (data?.signedUrl) { imgEl.src = data.signedUrl; imgEl.hidden = false; }
       } catch {}
     });
-    mount.querySelectorAll("[data-view-photo]").forEach((btn) => btn.addEventListener("click", async () => {
+    screenBodyMount.querySelectorAll("[data-view-photo]").forEach((btn) => btn.addEventListener("click", async () => {
       const { data, error } = await client.storage.from("visit-photos").createSignedUrl(btn.dataset.viewPhoto, 300);
       if (error || !data?.signedUrl) return alert("Could not load visit photo: " + (error?.message || "Unknown error"));
       openPhotoLightbox(data.signedUrl, btn.dataset.photoCap);
     }));
 
     const invoices = Array.isArray(sub?.invoices_json) ? sub.invoices_json : [];
-    mount.querySelectorAll("[data-receipt-idx]").forEach((btn) => btn.addEventListener("click", () => {
+    screenBodyMount.querySelectorAll("[data-receipt-idx]").forEach((btn) => btn.addEventListener("click", () => {
       const inv = invoices[Number(btn.dataset.receiptIdx)];
       if (!inv) return;
       openReceiptDialog(`Receipt · ${inv.receipt_id || "Herchah"}`, `<div style="display:grid; gap:0.55rem;"><p><strong>Subscriber:</strong> ${escapeHtml(family?.full_name || "-")}</p><p><strong>Protocol ID:</strong> <span class="mono">${escapeHtml(sub?.protocol_id || "-")}</span></p><p><strong>Billing Date:</strong> ${escapeHtml(inv.date)}</p><p><strong>Payment Method:</strong> ${escapeHtml(sub?.payment_method_label || "-")}</p><p><strong>Amount Paid:</strong> <span class="mono">$${escapeHtml(inv.amount_usd)} ${escapeHtml(sub?.currency || "USD")}</span></p><p><strong>Status:</strong> <span class="badge-pill is-green">&#10003; ${escapeHtml(inv.status || "Paid")}</span></p></div>`);
@@ -659,9 +692,26 @@ async function renderFamilyWorkspace(mount) {
     if (famSignOut) famSignOut.addEventListener("click", performSignOut);
   };
 
-  renderScreen();
-}
+  if (bottomNavEl) {
+    bottomNavEl.querySelectorAll("[data-family-nav]").forEach((btn) => btn.addEventListener("click", () => {
+      const nextTab = btn.dataset.familyNav;
+      const prevIdx = TAB_ORDER[familyViewState.tab] ?? 0;
+      const nextIdx = TAB_ORDER[nextTab] ?? 0;
+      const dir = nextIdx > prevIdx ? "right" : (nextIdx < prevIdx ? "left" : "fade");
+      familyViewState.tab = nextTab;
+      if (nextTab === "family") familyViewState.subView = "dashboard";
+      btn.classList.remove("is-wave-rippling");
+      void btn.offsetWidth;
+      btn.classList.add("is-wave-rippling");
+      setTimeout(() => btn.classList.remove("is-wave-rippling"), 480);
+      renderScreen(dir);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }));
+  }
 
+  familyLangRefreshFn = () => renderScreen("fade");
+  renderScreen("none");
+}
 
 async function renderCaregiverWorkspace(mount) {
   const [visRes, benRes, recentRes] = await Promise.all([
@@ -1231,7 +1281,11 @@ async function initPortal() {
     btn.addEventListener("click", () => {
       setTimeout(async () => {
         await fetchPortalLocale();
-        renderLoginWindow();
+        if (document.body.dataset.familyApp === "true" && typeof familyLangRefreshFn === "function") {
+          familyLangRefreshFn();
+        } else {
+          renderLoginWindow();
+        }
       }, 150);
     });
   });
