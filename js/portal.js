@@ -647,10 +647,10 @@ async function renderFamilyWorkspace(mount) {
     if (parentSel) parentSel.addEventListener("change", () => { familyViewState.selectedParentId = parentSel.value; familyViewState.visitFilter = "all"; renderScreen(); });
 
     const seeAllBtn = document.getElementById("fam-see-all-btn");
-    if (seeAllBtn) seeAllBtn.addEventListener("click", () => { familyViewState.tab = "family"; familyViewState.subView = "all_visits"; renderScreen(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+    if (seeAllBtn) seeAllBtn.addEventListener("click", () => { familyViewState.tab = "family"; familyViewState.subView = "all_visits"; renderScreen(); window.scrollTo({ top: 0, behavior: "auto" }); });
 
     const backBtn = document.getElementById("fam-back-btn");
-    if (backBtn) backBtn.addEventListener("click", () => { familyViewState.subView = "dashboard"; renderScreen(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+    if (backBtn) backBtn.addEventListener("click", () => { familyViewState.subView = "dashboard"; renderScreen(); window.scrollTo({ top: 0, behavior: "auto" }); });
 
     screenBodyMount.querySelectorAll("[data-visit-filter]").forEach((btn) => btn.addEventListener("click", () => { familyViewState.visitFilter = btn.dataset.visitFilter; renderScreen(); }));
 
@@ -682,18 +682,10 @@ async function renderFamilyWorkspace(mount) {
 
   if (bottomNavEl) {
     bottomNavEl.querySelectorAll("[data-family-nav]").forEach((btn) => btn.addEventListener("click", () => {
-      const nextTab = btn.dataset.familyNav;
-      const prevIdx = TAB_ORDER[familyViewState.tab] ?? 0;
-      const nextIdx = TAB_ORDER[nextTab] ?? 0;
-      const dir = nextIdx > prevIdx ? "right" : (nextIdx < prevIdx ? "left" : "fade");
-      familyViewState.tab = nextTab;
-      if (nextTab === "family") familyViewState.subView = "dashboard";
-      btn.classList.remove("is-wave-rippling");
-      void btn.offsetWidth;
-      btn.classList.add("is-wave-rippling");
-      setTimeout(() => btn.classList.remove("is-wave-rippling"), 480);
+      familyViewState.tab = btn.dataset.familyNav;
+      if (familyViewState.tab === "family") familyViewState.subView = "dashboard";
       renderScreen();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "auto" });
     }));
   }
 
