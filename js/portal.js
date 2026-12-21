@@ -39,6 +39,7 @@ let actor = { role: "unauthenticated", user: null };
 let selectedTab = "family";
 let localeDict = null;
 let currentRegister = "code_mixed";
+const PORTAL_DEFAULT_TITLE = "Herchah 2.0 — Portal Logins (Family, Caregiver, Nursing Supervisor & Admin)";
 let familyViewState = { tab: "family", subView: "dashboard", selectedParentId: null, visitFilter: "all" };
 
 function getRequestedRoleFromUrl() {
@@ -350,8 +351,9 @@ function buildFamilyVisitCard(v, beneficiary, visitor) {
       ${v.resolution_notes ? `<div class="notice-bar is-ok"><strong>RN Supervisor Resolution:</strong> ${escapeHtml(v.resolution_notes)}</div>` : ""}
       ${v.photo_path ? `
         <div class="visit-photo-strip">
-          <button type="button" class="btn btn-outline-terai fam-photo-btn" data-view-photo="${escapeHtml(v.photo_path)}" data-photo-cap="${escapeHtml(beneficiary.full_name)} · ${escapeHtml(ts)}">
-            Signed Visit Photo · ${escapeHtml(ts)}
+          <button type="button" class="fam-photo-card" data-view-photo="${escapeHtml(v.photo_path)}" data-photo-cap="${escapeHtml(beneficiary.full_name)} · ${escapeHtml(ts)}">
+            <img class="fam-photo-thumb" data-photo-thumb="${escapeHtml(v.photo_path)}" src="" alt="Signed visit photo from ${escapeHtml(ts)}" hidden>
+            <span>Signed Visit Photo · ${escapeHtml(ts)}</span>
           </button>
         </div>` : ""}
     </article>`;
@@ -583,7 +585,8 @@ async function renderFamilyWorkspace(mount) {
           <div class="fam-meta-grid">
             <div class="metric-tile"><span class="vital-label">Payment Method</span><div class="metric-val">${escapeHtml(sub?.payment_method_label || (sub?.payment_rail || "Stripe").toUpperCase())}</div></div>
             <div class="metric-tile"><span class="vital-label">Billing Rate</span><div class="mono metric-val">$${escapeHtml(sub?.monthly_price_usd || "89")} ${escapeHtml(sub?.currency || "USD")} / mo</div></div>
-            <div class="metric-tile"><span class="vital-label">Current Cycle</span><div class="mono metric-val">${escapeHtml(billing.startLabel)} – ${escapeHtml(billing.endLabel)}</div></div>
+            <div class="metric-tile"><span class="vital-label">Subscription Start Date</span><div class="mono metric-val">${escapeHtml(billing.startLabel)}</div></div>
+            <div class="metric-tile"><span class="vital-label">Next Renewal Date</span><div class="mono metric-val">${escapeHtml(billing.endLabel)}</div></div>
             <div class="metric-tile"><span class="vital-label">Renewal Status</span><div class="metric-val">${sub?.auto_renew !== false ? "Auto-Renewal Active" : "Manual Invoice"}</div></div>
             <div class="metric-tile"><span class="vital-label">Protocol ID</span><div class="mono metric-val">${escapeHtml(sub?.protocol_id || "HCH-SUB-2026")}</div></div>
           </div>
@@ -626,6 +629,12 @@ async function renderFamilyWorkspace(mount) {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }));
 
+    mount.querySelectorAll("[data-photo-thumb]").forEach(async (imgEl) => {
+      try {
+        const { data } = await client.storage.from("visit-photos").createSignedUrl(imgEl.dataset.photoThumb, 300);
+        if (data?.signedUrl) { imgEl.src = data.signedUrl; imgEl.hidden = false; }
+      } catch {}
+    });
     mount.querySelectorAll("[data-view-photo]").forEach((btn) => btn.addEventListener("click", async () => {
       const { data, error } = await client.storage.from("visit-photos").createSignedUrl(btn.dataset.viewPhoto, 300);
       if (error || !data?.signedUrl) return alert("Could not load visit photo: " + (error?.message || "Unknown error"));
